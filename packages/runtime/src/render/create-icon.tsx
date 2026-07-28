@@ -18,21 +18,32 @@ import { applyReducedMotion, toMotionVariants, toTransformStyle } from "./to-mot
 import { useIconState } from "./use-icon-state.js";
 
 /**
- * The icon factory.
+ * The one place an icon is rendered.
  *
- * Every Rehover icon is one call to this function. There is no per-icon
- * component logic anywhere in the project, which means every accessibility
- * guarantee, every reduced-motion behaviour, and every performance property is
- * implemented once and inherited by all of them. Fixing a bug here fixes it in
- * five hundred icons at once; the alternative â€” generating a bespoke component
- * per icon â€” would mean five hundred places for the same bug to hide.
+ * There is no per-icon component logic anywhere in the project, which means
+ * every accessibility guarantee, every reduced-motion behaviour, and every
+ * performance property is implemented once and inherited by all of them. Fixing
+ * a bug here fixes it in five hundred icons at once; generating a bespoke
+ * component per icon would mean five hundred places for the same bug to hide.
+ *
+ * Two entry points wrap this:
+ *
+ * - `createIcon` binds one icon's data at module scope. This is what emitted
+ *   icons use, and it is why `<Bell />` takes no data props.
+ * - `DynamicIcon` takes the data as props, for consumers that only know which
+ *   icon they want at runtime — a docs site, an icon picker, a CMS field.
+ *
+ * The second exists because building a component inside a render is a genuine
+ * React violation: the component type changes identity, and React remounts the
+ * subtree rather than updating it. Handing data to a stable component is the
+ * only correct way to render an icon chosen at runtime.
  */
 
 /**
  * Props accepted by every icon.
  *
  * Extends Motion's SVG props rather than React's because the root element
- * genuinely is a `motion.svg` â€” Motion redefines `onAnimationStart` and friends
+ * genuinely is a `motion.svg` — Motion redefines `onAnimationStart` and friends
  * with its own semantics, and claiming otherwise would be a lie the type system
  * eventually catches. It also means callers can pass MotionValues in `style` to
  * drive an icon from their own animation.
@@ -83,123 +94,142 @@ export interface IconProps
    * Accessible name.
    *
    * Providing one makes the icon a labelled image. Omitting one marks it
-   * decorative and hides it from assistive technology â€” the correct default,
+   * decorative and hides it from assistive technology — the correct default,
    * since most icons sit next to text that already says what they mean.
    */
   label?: string;
   ref?: Ref<SVGSVGElement>;
 }
 
-export interface CreateIconOptions {
+export interface DynamicIconProps extends IconProps {
   /** The icon's drawable anatomy. */
   paths: PathsIr;
   /** Its compiled animation. */
+  animation: AnimationIr;
+}
+
+/** Render an icon from its data. Stable component identity, changing props. */
+export function DynamicIcon({
+  paths,
+  animation,
+  size = ICON_VIEWBOX_SIZE,
+  strokeWidth = ICON_DEFAULT_STROKE_WIDTH,
+  trigger,
+  state: controlledState,
+  label,
+  ref,
+  ...rest
+}: DynamicIconProps) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const titleId = useId();
+
+  // Sorted once per anatomy rather than on every render. With a few hundred
+  // icons on a browse page this is the difference between free and measurable.
+  const orderedParts = useMemo(
+    () => Object.entries(paths).sort(([, a], [, b]) => a.order - b.order),
+    [paths],
+  );
+
+  /** First non-rest state; what a trigger engages. */
+  const activeState = useMemo(
+    () => animation.states.find((s) => s !== REST_STATE) ?? REST_STATE,
+    [animation],
+  );
+
+  const { state, handlers } = useIconState({
+    trigger: trigger ?? animation.trigger,
+    initialState: animation.initialState,
+    activeState,
+    controlledState,
+    reducedMotion: animation.reducedMotion,
+    prefersReducedMotion,
+    ref: svgRef,
+  });
+
+  // Recomputed only when the reduced-motion preference actually flips.
+  const resolved = useMemo(
+    () =>
+      prefersReducedMotion
+        ? applyReducedMotion(animation, animation.reducedMotion)
+        : animation,
+    [prefersReducedMotion, animation],
+  );
+
+  const variantsByPart = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(resolved.parts).map(([id, part]) => [
+          id,
+          { variants: toMotionVariants(part), style: toTransformStyle(part) },
+        ]),
+      ),
+    [resolved],
+  );
+
+  const isDecorative = label === undefined;
+
+  return (
+    <motion.svg
+      ref={mergeRefs(svgRef, ref)}
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox={`0 0 ${ICON_VIEWBOX_SIZE} ${ICON_VIEWBOX_SIZE}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      initial={animation.initialState}
+      animate={state}
+      // Decorative icons are removed from the accessibility tree entirely.
+      // `focusable="false"` is specifically for IE/legacy Edge behaviour that
+      // still surfaces in some embedded webviews.
+      {...(isDecorative
+        ? { "aria-hidden": true, focusable: false }
+        : { role: "img", "aria-labelledby": titleId })}
+      {...handlers}
+      {...rest}
+    >
+      {!isDecorative && <title id={titleId}>{label}</title>}
+
+      {orderedParts.map(([id, part]) => {
+        const motionProps = variantsByPart[id];
+
+        return (
+          <motion.path
+            key={id}
+            d={part.shape.d}
+            {...(part.filled ? { fill: "currentColor", stroke: "none" } : { fill: "none" })}
+            {...(motionProps === undefined
+              ? {}
+              : { variants: motionProps.variants, style: motionProps.style })}
+          />
+        );
+      })}
+    </motion.svg>
+  );
+}
+
+DynamicIcon.displayName = "DynamicIcon";
+
+export interface CreateIconOptions {
+  paths: PathsIr;
   animation: AnimationIr;
   /** Component name, used for React DevTools. */
   displayName: string;
 }
 
+/**
+ * Bind one icon's data into a component.
+ *
+ * Called at module scope in every emitted icon, so the data is captured once
+ * and `<Bell />` needs no props at all.
+ */
 export function createIcon({ paths, animation, displayName }: CreateIconOptions) {
-  // Parts are sorted once at module scope rather than on every render. With a
-  // few hundred icons on a browse page this is the difference between free and
-  // measurable.
-  const orderedParts = Object.entries(paths).sort(
-    ([, a], [, b]) => a.order - b.order,
-  );
-
-  /** First non-rest state; what a trigger engages. */
-  const activeState = animation.states.find((s) => s !== REST_STATE) ?? REST_STATE;
-
-  function Icon({
-    size = ICON_VIEWBOX_SIZE,
-    strokeWidth = ICON_DEFAULT_STROKE_WIDTH,
-    trigger,
-    state: controlledState,
-    label,
-    ref,
-    ...rest
-  }: IconProps) {
-    const svgRef = useRef<SVGSVGElement>(null);
-    const prefersReducedMotion = useReducedMotion() ?? false;
-    const titleId = useId();
-
-    const effectiveTrigger = trigger ?? animation.trigger;
-
-    const { state, handlers } = useIconState({
-      trigger: effectiveTrigger,
-      initialState: animation.initialState,
-      activeState,
-      controlledState,
-      reducedMotion: animation.reducedMotion,
-      prefersReducedMotion,
-      ref: svgRef,
-    });
-
-    // Recomputed only when the reduced-motion preference actually flips.
-    const resolved = useMemo(
-      () =>
-        prefersReducedMotion
-          ? applyReducedMotion(animation, animation.reducedMotion)
-          : animation,
-      [prefersReducedMotion],
-    );
-
-    const variantsByPart = useMemo(
-      () =>
-        Object.fromEntries(
-          Object.entries(resolved.parts).map(([id, part]) => [
-            id,
-            { variants: toMotionVariants(part), style: toTransformStyle(part) },
-          ]),
-        ),
-      [resolved],
-    );
-
-    const isDecorative = label === undefined;
-
-    return (
-      <motion.svg
-        ref={mergeRefs(svgRef, ref)}
-        xmlns="http://www.w3.org/2000/svg"
-        width={size}
-        height={size}
-        viewBox={`0 0 ${ICON_VIEWBOX_SIZE} ${ICON_VIEWBOX_SIZE}`}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={animation.initialState}
-        animate={state}
-        // Decorative icons are removed from the accessibility tree entirely.
-        // `focusable="false"` is specifically for IE/legacy Edge behaviour that
-        // still surfaces in some embedded webviews.
-        {...(isDecorative
-          ? { "aria-hidden": true, focusable: false }
-          : { role: "img", "aria-labelledby": titleId })}
-        {...handlers}
-        {...rest}
-      >
-        {!isDecorative && <title id={titleId}>{label}</title>}
-
-        {orderedParts.map(([id, part]) => {
-          const motionProps = variantsByPart[id];
-
-          return (
-            <motion.path
-              key={id}
-              d={part.shape.d}
-              {...(part.filled
-                ? { fill: "currentColor", stroke: "none" }
-                : { fill: "none" })}
-              {...(motionProps === undefined
-                ? {}
-                : { variants: motionProps.variants, style: motionProps.style })}
-            />
-          );
-        })}
-      </motion.svg>
-    );
+  function Icon(props: IconProps) {
+    return <DynamicIcon paths={paths} animation={animation} {...props} />;
   }
 
   Icon.displayName = displayName;

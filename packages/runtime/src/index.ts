@@ -13,7 +13,13 @@
 export * from "./compiler.js";
 
 // Rendering.
-export { createIcon, type CreateIconOptions, type IconProps } from "./render/create-icon.js";
+export {
+  createIcon,
+  DynamicIcon,
+  type CreateIconOptions,
+  type DynamicIconProps,
+  type IconProps,
+} from "./render/create-icon.js";
 
 export {
   applyReducedMotion,
