@@ -1,0 +1,35 @@
+{
+  "name": "@rehover/registry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Icon sources and the generation pipeline that turns them into the published registry.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "tsx scripts/generate.ts",
+    "validate": "tsx scripts/validate.ts",
+    "create-icon": "tsx scripts/create-icon.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@rehover/runtime": "workspace:*",
+    "@rehover/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@rehover/eslint-config": "workspace:*",
+    "@rehover/tsconfig": "workspace:*",
+    "@rehover/vitest-config": "workspace:*",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "eslint": "^9.17.0",
+    "motion": "^12.0.0",
+    "prettier": "^3.4.2",
+    "react": "19.2.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "extends": "@rehover/tsconfig/react-library.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "paths": {
+      /*
+       * Emitted icons import from the path they will occupy in a user's
+       * project. Aliasing it here means `pnpm typecheck` compiles every
+       * generated icon for real, against the actual runtime — so a flattening
+       * bug is a build failure in this repo rather than a broken paste in
+       * someone else's.
+       */
+      "@/components/rehover/runtime": ["../runtime/src/index.ts"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "scripts/**/*.ts",
+    "generated/**/*.tsx",
+    "vitest.config.ts"
+  ]
+}

@@ -1,0 +1,8 @@
+node_modules
+dist
+.next
+.turbo
+pnpm-lock.yaml
+
+# Generated artifacts are formatted by the generator, not by Prettier runs.
+packages/registry/generated

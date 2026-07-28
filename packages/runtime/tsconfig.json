@@ -1,0 +1,12 @@
+{
+  "extends": "@rehover/tsconfig/react-library.json",
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "tsup.config.ts",
+    "vitest.config.ts",
+    // Included so its `@testing-library/jest-dom/vitest` import augments
+    // Vitest's Assertion interface for the render tests.
+    "vitest.setup.ts"
+  ]
+}
