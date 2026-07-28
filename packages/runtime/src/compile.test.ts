@@ -1,4 +1,4 @@
-import { REST_STATE } from "@rehover/schema";
+﻿import { REST_STATE } from "./types/index.js";
 import { describe, expect, it } from "vitest";
 import { type AnimationSpec, compileAnimation } from "./compile.js";
 import { RehoverCompileError } from "./errors.js";
@@ -129,7 +129,7 @@ describe("follow", () => {
       },
     });
 
-    // 1.2 grows to 1.3, not to 1.8 — scale rests at 1, not 0. Multiplying raw
+    // 1.2 grows to 1.3, not to 1.8 â€” scale rests at 1, not 0. Multiplying raw
     // values here would make every followed pulse explode.
     expect(ir.parts.clapper?.states.active?.keyframes.scale).toEqual([1, 1.3, 1]);
   });

@@ -1,4 +1,4 @@
-import type { AnimationIr, PartIr, TransitionIr } from "@rehover/schema";
+﻿import type { AnimationIr, PartIr, TransitionIr } from "../types/index.js";
 import { describe, expect, it } from "vitest";
 import {
   applyReducedMotion,
@@ -9,7 +9,7 @@ import {
 
 /**
  * The single place that knows Motion's API. Tested as a pure data transform,
- * with no rendering — which is the property that makes a future CSS or Lottie
+ * with no rendering â€” which is the property that makes a future CSS or Lottie
  * backend a sibling of this file rather than a rewrite.
  */
 

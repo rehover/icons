@@ -13,9 +13,11 @@ import {
   DEFAULT_RUNTIME_IMPORT,
   GENERATED_DIR,
   GENERATED_ICONS_DIR,
+  GENERATED_RUNTIME_FILE,
   GENERATED_SOURCES_DIR,
   REGISTRY_INDEX_FILE,
 } from "./locations.js";
+import { collectRuntimeFiles } from "./vendor.js";
 
 /**
  * The generator.
@@ -87,6 +89,7 @@ async function buildRegistryIcon(icon: LoadedIcon): Promise<{
         target: "icons",
       },
     ],
+    runtimeImport: DEFAULT_RUNTIME_IMPORT,
     dependencies: ICON_DEPENDENCIES,
     runtimeVersion: RUNTIME_VERSION,
   } satisfies RegistryIcon);
@@ -133,6 +136,7 @@ function buildBarrel(icons: readonly LoadedIcon[]): string {
 
 export interface GenerateResult {
   readonly iconCount: number;
+  readonly runtimeFileCount: number;
   readonly files: readonly string[];
 }
 
@@ -189,5 +193,17 @@ export async function generate(icons: readonly LoadedIcon[]): Promise<GenerateRe
   await writeFile(barrelFile, buildBarrel(icons), "utf8");
   written.push(barrelFile);
 
-  return { iconCount: icons.length, files: written };
+  // The vendorable runtime. Regenerated alongside the icons so the runtime a
+  // user installs is always the one the icons in the same registry build were
+  // compiled against.
+  const runtimeFiles = await collectRuntimeFiles();
+
+  await writeFile(
+    GENERATED_RUNTIME_FILE,
+    stableJson({ version: RUNTIME_VERSION, files: runtimeFiles }),
+    "utf8",
+  );
+  written.push(GENERATED_RUNTIME_FILE);
+
+  return { iconCount: icons.length, runtimeFileCount: runtimeFiles.length, files: written };
 }

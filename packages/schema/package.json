@@ -27,6 +27,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@rehover/runtime": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {

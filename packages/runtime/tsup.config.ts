@@ -29,7 +29,7 @@ export default defineConfig([
   },
   {
     ...shared,
-    entry: { compiler: "src/compiler.ts" },
+    entry: { compiler: "src/compiler.ts", types: "src/types/index.ts" },
     // Must not clean: the client build above writes to the same directory.
     clean: false,
   },

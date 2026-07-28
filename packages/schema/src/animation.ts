@@ -1,7 +1,6 @@
+import { ANIMATION_IR_VERSION, REST_STATE } from "@rehover/runtime/types";
 import { z } from "zod";
 import {
-  ACTIVE_STATE,
-  REST_STATE,
   animatablePropSchema,
   easeSchema,
   keyframeValueSchema,
@@ -13,29 +12,19 @@ import {
 } from "./primitives.js";
 
 /**
- * The animation intermediate representation.
+ * Zod schemas for the animation IR.
  *
- * This is the contract between the authoring DSL and every consumer: the Motion
- * renderer, the docs website, the validator, and any future CSS or Lottie
- * backend. It is plain JSON with no ordering ambiguity — every part animates in
- * parallel, and anything that needs to happen "after" something else says so
- * with an explicit `delay`.
+ * The compiler in `@rehover/runtime` performs its own structural checks — it
+ * has to, since it runs in users' projects where these schemas are deliberately
+ * absent. This is the second, independent check: it runs during `pnpm generate`
+ * over everything about to be published, and it validates shape details the
+ * compiler has no cheap way to re-derive (waypoint counts, bezier ranges,
+ * spring positivity).
  *
- * The `sequence()` and `stagger()` authoring helpers exist precisely so authors
- * can think in terms of ordering while the IR stays free of it.
+ * Two checks that agree is the point. If they ever disagree, one of them has a
+ * bug, and finding that out at build time is exactly when we want to.
  */
 
-/** The IR schema version. Bump only for genuinely breaking shape changes. */
-export const ANIMATION_IR_VERSION = 1;
-
-/**
- * How a part gets from its current values to its target values.
- *
- * Durations and delays are milliseconds throughout the IR. Motion's API takes
- * seconds; the renderer converts at the boundary. Milliseconds are used here
- * because icon timings are naturally expressed in tens-of-ms and float seconds
- * make specs read badly (`0.08` vs `80`).
- */
 export const transitionIrSchema = z
   .object({
     /** Milliseconds. Ignored when `ease.type === "spring"`. */
@@ -46,11 +35,6 @@ export const transitionIrSchema = z
     /** 0 plays once. -1 repeats forever. */
     repeat: z.number().int().min(-1).max(100),
     repeatType: z.enum(["loop", "reverse", "mirror"]),
-    /**
-     * Normalised waypoint offsets for multi-keyframe values, ascending from 0
-     * to 1. When present its length must match the keyframe array length; that
-     * cross-check happens in `partStateIrSchema` where both are visible.
-     */
     times: z.array(z.number().min(0).max(1)).min(2).max(16).optional(),
   })
   .refine(
@@ -58,9 +42,6 @@ export const transitionIrSchema = z
     { message: "`times` must be ascending", path: ["times"] },
   );
 
-export type TransitionIr = z.infer<typeof transitionIrSchema>;
-
-/** What one part does in one state. */
 export const partStateIrSchema = z
   .object({
     keyframes: z.record(animatablePropSchema, keyframeValueSchema),
@@ -83,28 +64,17 @@ export const partStateIrSchema = z
     },
   );
 
-export type PartStateIr = z.infer<typeof partStateIrSchema>;
-
-/** Everything the renderer needs to know about one part's motion. */
 export const partIrSchema = z.object({
-  /** Pivot for this part's transforms, in its own bounding-box space. */
   origin: originSchema,
-  /** State name -> what this part does there. A part may omit states it ignores. */
   states: z.record(stateNameSchema, partStateIrSchema),
 });
 
-export type PartIr = z.infer<typeof partIrSchema>;
-
-/** A fully compiled, renderer-ready icon animation. */
 export const animationIrSchema = z
   .object({
     version: z.literal(ANIMATION_IR_VERSION),
-    /** Default driver. Overridable per-usage via the `trigger` prop. */
     trigger: triggerSchema,
-    /** The state the icon renders in before anything happens. */
     initialState: stateNameSchema,
     reducedMotion: reducedMotionSchema,
-    /** Declared states, in author order. Drives the docs UI's state switcher. */
     states: z.array(stateNameSchema).min(1),
     parts: z.record(partIdSchema, partIrSchema),
   })
@@ -135,8 +105,6 @@ export const animationIrSchema = z
       });
     }
 
-    // A part animating into an undeclared state is dead code that would never
-    // run. At three icons this is obvious; at five hundred it is invisible.
     for (const [partId, part] of Object.entries(ir.parts)) {
       for (const stateName of Object.keys(part.states)) {
         if (!declared.has(stateName)) {
@@ -149,8 +117,6 @@ export const animationIrSchema = z
       }
     }
 
-    // An icon whose parts never move in any non-rest state is almost certainly
-    // an authoring mistake — usually a spec that compiled to nothing.
     const movesSomewhere = Object.values(ir.parts).some((part) =>
       Object.entries(part.states).some(
         ([name, state]) => name !== REST_STATE && Object.keys(state.keyframes).length > 0,
@@ -165,12 +131,7 @@ export const animationIrSchema = z
     }
   });
 
-export type AnimationIr = z.infer<typeof animationIrSchema>;
-
 /** Narrowing parse that throws with a readable path on failure. */
-export function parseAnimationIr(value: unknown): AnimationIr {
+export function parseAnimationIr(value: unknown): unknown {
   return animationIrSchema.parse(value);
 }
-
-/** The conventional two-state shape most icons use. */
-export const DEFAULT_STATES = [REST_STATE, ACTIVE_STATE] as const;

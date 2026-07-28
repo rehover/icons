@@ -1,4 +1,8 @@
-import { type PartShape, type PathsIr, pathsIrSchema } from "@rehover/schema";
+import { RehoverCompileError } from "./errors.js";
+import type { PartShape, PathsIr } from "./types/index.js";
+
+/** Part ids must be safe to use as an unquoted object key and a DOM id. */
+const PART_ID_PATTERN = /^[a-z][a-zA-Z0-9]*$/;
 
 /**
  * Declaring an icon's anatomy.
@@ -58,7 +62,29 @@ export function definePaths<const T extends Record<string, PathInput>>(
 ): Paths<Extract<keyof T, string>> {
   const ir: Record<string, PartShape> = {};
 
-  Object.entries(input).forEach(([id, shape], order) => {
+  // Checked structurally rather than with a schema library. These run at module
+  // load in a user's application, so they must cost nothing and pull in nothing
+  // — the deep validation lives in `@rehover/schema` and runs during
+  // `pnpm generate`, where being thorough is free.
+  const entries = Object.entries(input);
+
+  if (entries.length === 0) {
+    throw new RehoverCompileError("definePaths() needs at least one part");
+  }
+
+  entries.forEach(([id, shape], order) => {
+    if (!PART_ID_PATTERN.test(id)) {
+      throw new RehoverCompileError(
+        `"${id}" is not a valid part id — use camelCase starting with a lowercase letter`,
+      );
+    }
+
+    if (!/^[Mm]/.test(shape.d)) {
+      throw new RehoverCompileError("path data must begin with a move command", {
+        part: id,
+      });
+    }
+
     ir[id] = {
       shape: { kind: shape.kind, d: shape.d },
       filled: shape.filled,
@@ -66,12 +92,8 @@ export function definePaths<const T extends Record<string, PathInput>>(
     };
   });
 
-  // Parsed eagerly so a malformed part id or path fails at module load, next to
-  // the source that caused it, rather than surfacing later in the generator.
-  const parsed = pathsIrSchema.parse(ir);
-
   return {
-    ir: parsed,
+    ir,
     ids: Object.keys(input) as Extract<keyof T, string>[],
   };
 }

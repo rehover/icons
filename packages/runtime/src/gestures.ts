@@ -1,11 +1,11 @@
-import type { AnimatableProp, KeyframeValue, OriginInput } from "@rehover/schema";
+﻿import type { AnimatableProp, KeyframeValue, OriginInput } from "./types/index.js";
 import type { EaseInput } from "./easing.js";
 
 /**
  * The authoring vocabulary.
  *
- * Gestures are lazy descriptions, not animations. They carry intent — "this
- * swings", "this follows that" — and the compiler turns them into IR. Keeping
+ * Gestures are lazy descriptions, not animations. They carry intent â€” "this
+ * swings", "this follows that" â€” and the compiler turns them into IR. Keeping
  * them inert is what allows `follow` to reference another part: at the time you
  * write it, the thing it follows may not have been compiled yet.
  *
@@ -29,7 +29,7 @@ export interface TimingOptions {
   readonly ease?: EaseInput;
   /**
    * How many extra times to play. `"whileActive"` loops for as long as the
-   * icon stays in the state — a heartbeat while hovered, a spinner forever.
+   * icon stays in the state â€” a heartbeat while hovered, a spinner forever.
    */
   readonly repeat?: number | "whileActive";
   readonly repeatType?: "loop" | "reverse" | "mirror";

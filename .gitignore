@@ -33,6 +33,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# The CLI's bundled registry is a build-time copy of packages/registry/generated.
+# The original is committed; the copy is not.
+packages/cli/registry/
+
 # NOTE: packages/registry/generated/ is intentionally NOT ignored.
 # It is the published registry artifact and CI verifies it is in sync
 # with the icon sources by re-running `pnpm generate` and diffing.

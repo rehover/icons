@@ -1,4 +1,4 @@
-import type { AnimationIr } from "@rehover/schema";
+﻿import type { AnimationIr } from "./types/index.js";
 import { type AnimationSpec, compileAnimation } from "./compile.js";
 import type { Paths } from "./paths.js";
 
@@ -20,7 +20,7 @@ import type { Paths } from "./paths.js";
  * the ones that survive to five hundred icons.
  *
  * The spec is compiled eagerly. An icon with an invalid animation throws at
- * module load, in this repo, during `pnpm generate` — never in a user's app.
+ * module load, in this repo, during `pnpm generate` â€” never in a user's app.
  */
 export function defineAnimation<K extends string>(
   paths: Paths<K>,

@@ -1,11 +1,11 @@
-import type {
+﻿import type {
   AnimationIr,
   Ease,
   PartIr,
   ReducedMotionStrategy,
   TransitionIr,
-} from "@rehover/schema";
-import { REST_STATE } from "@rehover/schema";
+} from "../types/index.js";
+import { REST_STATE } from "../types/index.js";
 import type { Transition, Variants } from "motion/react";
 
 /**
@@ -87,7 +87,7 @@ export function toMotionVariants(part: PartIr): Variants {
  * The origin is handed over as Motion's `originX`/`originY` rather than as a
  * raw `transformOrigin`. Motion owns `transform-origin` on the elements it
  * animates and rewrites it to its own default of 50% 50%, so a plain CSS value
- * is silently discarded — the icon renders, nothing errors, and every pivot is
+ * is silently discarded â€” the icon renders, nothing errors, and every pivot is
  * just quietly wrong.
  */
 export function toTransformStyle(part: PartIr): {
@@ -115,7 +115,7 @@ const REDUCED_FADE_OPACITY = 0.6;
  * a project and cannot be forgotten by an icon author. Returns the IR unchanged
  * when no adaptation is needed.
  *
- * `none` is handled by the state machine instead — there is no point animating
+ * `none` is handled by the state machine instead â€” there is no point animating
  * to a state the icon will never enter.
  */
 export function applyReducedMotion(

@@ -10,6 +10,8 @@
 
 export { RUNTIME_VERSION } from "./version.js";
 
+export * from "./types/index.js";
+
 export { definePaths, path, type PathInput, type Paths } from "./paths.js";
 
 export { defineAnimation } from "./define-animation.js";

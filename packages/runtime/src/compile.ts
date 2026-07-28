@@ -10,9 +10,8 @@ import {
   type ReducedMotionStrategy,
   type TransitionIr,
   type Trigger,
-  animationIrSchema,
   resolveOrigin,
-} from "@rehover/schema";
+} from "./types/index.js";
 import { isSpring, resolveEase } from "./easing.js";
 import { RehoverCompileError } from "./errors.js";
 import { DEFAULT_DURATIONS, type Gesture, SPRING_NOMINAL_MS } from "./gestures.js";
@@ -441,7 +440,7 @@ export function compileAnimation(
     parts[partId] = { origin, states };
   }
 
-  const ir = {
+  const ir: AnimationIr = {
     version: ANIMATION_IR_VERSION,
     trigger: spec.trigger ?? "hover",
     initialState: spec.initialState ?? REST_STATE,
@@ -450,8 +449,64 @@ export function compileAnimation(
     parts,
   };
 
-  // Parsing here rather than trusting the construction above means the schema
-  // is the single source of truth for what valid IR is, and the compiler is
-  // held to it like any other producer.
-  return animationIrSchema.parse(ir) satisfies AnimationIr;
+  assertCoherent(ir);
+
+  return ir;
+}
+
+/**
+ * Whole-animation checks that no individual gesture can make.
+ *
+ * These were originally a Zod `superRefine`, and moving them here was not a
+ * downgrade. The runtime is vendored into users' projects, so anything it
+ * imports becomes their dependency and ships to their browser — paying for a
+ * schema validator to re-derive facts this repository already proves at build
+ * time was the wrong trade twice over.
+ *
+ * They stay in the compiler rather than moving wholesale to the generator
+ * because they are cheap loops with precise messages, and a user who edits
+ * their own copy of an icon deserves to be told what they broke. The Zod schema
+ * still exists in `@rehover/schema` and still runs during `pnpm generate`, as a
+ * second, independent check on everything published.
+ */
+function assertCoherent(ir: AnimationIr): void {
+  const declared = new Set(ir.states);
+
+  if (!declared.has(REST_STATE)) {
+    throw new RehoverCompileError(`every icon must declare a "${REST_STATE}" state`);
+  }
+
+  if (declared.size !== ir.states.length) {
+    throw new RehoverCompileError("duplicate state names");
+  }
+
+  if (!declared.has(ir.initialState)) {
+    throw new RehoverCompileError(
+      `initialState "${ir.initialState}" is not among the declared states`,
+    );
+  }
+
+  for (const [partId, part] of Object.entries(ir.parts)) {
+    for (const stateName of Object.keys(part.states)) {
+      if (!declared.has(stateName)) {
+        throw new RehoverCompileError(`defines undeclared state "${stateName}"`, {
+          part: partId,
+        });
+      }
+    }
+  }
+
+  // An icon whose parts never move outside rest is almost always a spec that
+  // compiled to nothing — invisible in review, and silently inert in an app.
+  const movesSomewhere = Object.values(ir.parts).some((part) =>
+    Object.entries(part.states).some(
+      ([name, state]) => name !== REST_STATE && Object.keys(state.keyframes).length > 0,
+    ),
+  );
+
+  if (!movesSomewhere) {
+    throw new RehoverCompileError(
+      `no part animates outside "${REST_STATE}" — this icon has no motion`,
+    );
+  }
 }

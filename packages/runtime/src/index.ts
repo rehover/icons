@@ -29,16 +29,7 @@ export {
   type UseIconStateOptions,
 } from "./render/use-icon-state.js";
 
-// Re-exported so an icon file needs exactly one import, and so a vendored
-// runtime is self-describing without a second dependency.
-export {
-  ICON_DEFAULT_STROKE_WIDTH,
-  ICON_VIEWBOX_SIZE,
-  REST_STATE,
-  ACTIVE_STATE,
-  type AnimationIr,
-  type IconMetadata,
-  type PathsIr,
-  type ReducedMotionStrategy,
-  type Trigger,
-} from "@rehover/schema";
+// The IR shapes. Re-exported so an icon file needs exactly one import, and so
+// a vendored runtime is entirely self-describing — it has no dependencies at
+// all beyond React and Motion, which is the whole point of owning it.
+export * from "./types/index.js";

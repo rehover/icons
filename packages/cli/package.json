@@ -1,0 +1,42 @@
+{
+  "name": "@rehover/icons",
+  "version": "0.1.0",
+  "description": "Copy beautiful animated icons into your React project. You own the source.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "rehover": "./dist/bin.js"
+  },
+  "files": ["dist", "registry"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prebuild": "node scripts/bundle-registry.mjs",
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@rehover/eslint-config": "workspace:*",
+    "@rehover/registry": "workspace:*",
+    "@rehover/runtime": "workspace:*",
+    "@rehover/schema": "workspace:*",
+    "@rehover/tsconfig": "workspace:*",
+    "@rehover/vitest-config": "workspace:*",
+    "@types/node": "^22.10.2",
+    "@types/prompts": "^2.4.9",
+    "eslint": "^9.17.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

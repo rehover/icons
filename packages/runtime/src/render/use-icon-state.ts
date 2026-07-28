@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import type { ReducedMotionStrategy, Trigger } from "@rehover/schema";
+import type { ReducedMotionStrategy, Trigger } from "../types/index.js";
 import {
   type FocusEventHandler,
   type PointerEventHandler,
@@ -34,7 +34,7 @@ export interface IconEventHandlers {
  *
  * Deliberately the only stateful piece of the runtime. Because triggers are
  * decoupled from the animation itself, this hook is the entire difference
- * between an icon that plays on hover and one that plays on scroll — the
+ * between an icon that plays on hover and one that plays on scroll â€” the
  * compiled motion is identical.
  */
 
@@ -68,7 +68,7 @@ const IN_VIEW_THRESHOLD = 0.5;
  *
  * The first is that Motion's hook constructs an `IntersectionObserver`
  * regardless of whether the icon uses the `inView` trigger. In any environment
- * without that API — jsdom, most notably — every icon throws on render. A user
+ * without that API â€” jsdom, most notably â€” every icon throws on render. A user
  * who adds an icon to a component and watches their whole test suite go red
  * will not enjoy discovering why.
  *

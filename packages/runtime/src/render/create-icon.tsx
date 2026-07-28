@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   type AnimationIr,
@@ -7,7 +7,7 @@ import {
   type PathsIr,
   REST_STATE,
   type Trigger,
-} from "@rehover/schema";
+} from "../types/index.js";
 // `motion` rather than `m` + LazyMotion on purpose: the lazy variant needs a
 // provider mounted somewhere up the tree, and an icon that silently fails to
 // animate because the user forgot a provider is a far worse outcome than a few
@@ -24,15 +24,15 @@ import { useIconState } from "./use-icon-state.js";
  * component logic anywhere in the project, which means every accessibility
  * guarantee, every reduced-motion behaviour, and every performance property is
  * implemented once and inherited by all of them. Fixing a bug here fixes it in
- * five hundred icons at once; the alternative — generating a bespoke component
- * per icon — would mean five hundred places for the same bug to hide.
+ * five hundred icons at once; the alternative â€” generating a bespoke component
+ * per icon â€” would mean five hundred places for the same bug to hide.
  */
 
 /**
  * Props accepted by every icon.
  *
  * Extends Motion's SVG props rather than React's because the root element
- * genuinely is a `motion.svg` — Motion redefines `onAnimationStart` and friends
+ * genuinely is a `motion.svg` â€” Motion redefines `onAnimationStart` and friends
  * with its own semantics, and claiming otherwise would be a lie the type system
  * eventually catches. It also means callers can pass MotionValues in `style` to
  * drive an icon from their own animation.
@@ -83,7 +83,7 @@ export interface IconProps
    * Accessible name.
    *
    * Providing one makes the icon a labelled image. Omitting one marks it
-   * decorative and hides it from assistive technology — the correct default,
+   * decorative and hides it from assistive technology â€” the correct default,
    * since most icons sit next to text that already says what they mean.
    */
   label?: string;

@@ -17,6 +17,14 @@ export const PACKAGE_ROOT = path.resolve(here, "..");
 export const ICONS_DIR = path.join(PACKAGE_ROOT, "src", "icons");
 
 /**
+ * The runtime's source tree, copied verbatim when a project vendors it.
+ *
+ * Reached by path rather than by import because these files are shipped as
+ * text, not executed here.
+ */
+export const RUNTIME_SRC_DIR = path.resolve(PACKAGE_ROOT, "..", "runtime", "src");
+
+/**
  * Generated artifacts.
  *
  * Committed to the repository, never hand-edited. CI re-runs `pnpm generate`
@@ -33,6 +41,9 @@ export const GENERATED_SOURCES_DIR = path.join(GENERATED_DIR, "sources");
 
 /** The light index, fetched by `list` and `search`. */
 export const REGISTRY_INDEX_FILE = path.join(GENERATED_DIR, "registry.json");
+
+/** The vendorable runtime file set, written by `init --runtime=vendor`. */
+export const GENERATED_RUNTIME_FILE = path.join(GENERATED_DIR, "runtime.json");
 
 /**
  * The specifier emitted icons import the runtime from.

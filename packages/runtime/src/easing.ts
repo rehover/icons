@@ -1,4 +1,4 @@
-import type { Ease } from "@rehover/schema";
+﻿import type { Ease } from "./types/index.js";
 
 /**
  * Named easing curves.

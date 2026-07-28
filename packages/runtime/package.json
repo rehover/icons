@@ -16,6 +16,10 @@
     "./compiler": {
       "types": "./dist/compiler.d.ts",
       "default": "./dist/compiler.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
     }
   },
   "files": [
@@ -31,9 +35,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
-  },
-  "dependencies": {
-    "@rehover/schema": "workspace:*"
   },
   "peerDependencies": {
     "motion": "^12.0.0",

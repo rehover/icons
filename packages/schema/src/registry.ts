@@ -41,6 +41,15 @@ export const registryIconSchema = z.object({
   /** Emitted source. One flattened `.tsx` today; the shape allows more later. */
   files: z.array(registryFileSchema).min(1),
   /**
+   * The runtime import specifier `files` were emitted with.
+   *
+   * Carried in the document rather than assumed by the CLI, which rewrites it
+   * to whatever the target project uses. Two copies of this string in two
+   * packages would eventually disagree, and the symptom would be an icon that
+   * installs cleanly and fails to resolve its import.
+   */
+  runtimeImport: z.string().min(1),
+  /**
    * npm packages the emitted code imports. The CLI installs any that are
    * missing. `motion` is the only entry for the current icon set.
    */

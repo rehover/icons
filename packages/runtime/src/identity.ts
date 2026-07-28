@@ -1,4 +1,4 @@
-import type { AnimatableProp } from "@rehover/schema";
+﻿import type { AnimatableProp } from "./types/index.js";
 
 /**
  * The value each animatable property holds when nothing is happening.
@@ -9,7 +9,7 @@ import type { AnimatableProp } from "@rehover/schema";
  * back. Without that, a bell that swung on hover would stay tilted forever,
  * because Motion has nothing to return to.
  *
- * `pathLength` resting at 1 means "fully drawn" — an icon at rest should look
+ * `pathLength` resting at 1 means "fully drawn" â€” an icon at rest should look
  * like a normal icon. An author who wants an undrawn resting state declares it
  * explicitly.
  */
