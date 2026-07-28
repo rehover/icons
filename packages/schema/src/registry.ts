@@ -117,8 +117,16 @@ export const projectConfigSchema = z.object({
   runtimeImport: z.string().min(1),
   /** Vendored runtime version currently installed. Absent in `package` mode. */
   runtimeVersion: z.string().min(1).optional(),
-  /** Registry base URL. Overridable so teams can self-host a mirror. */
-  registryUrl: z.string().url(),
+  /**
+   * Alternative registry to install from.
+   *
+   * Absent by default, and absent means "the registry bundled into the CLI" —
+   * which is where icons come from unless a team deliberately runs a mirror.
+   * Writing a URL here unconditionally would send every `add` to the network
+   * and quietly discard the offline, reproducible install the bundled registry
+   * exists to provide.
+   */
+  registryUrl: z.string().url().optional(),
   /** Installed icons, by slug, for `update` and `doctor`. */
   icons: z.array(slugSchema),
 });

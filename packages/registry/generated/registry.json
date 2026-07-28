@@ -1,6 +1,96 @@
 {
   "version": 1,
-  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "generatedAt": "2026-07-28T00:00:00.000Z",
   "runtimeVersion": "0.1.0",
-  "icons": []
+  "icons": [
+    {
+      "name": "Bell",
+      "slug": "bell",
+      "category": "communication",
+      "style": "outline",
+      "description": "A notification bell that swings and rings when you hover it",
+      "tags": [
+        "notification",
+        "alert",
+        "ring",
+        "reminder",
+        "announcement"
+      ],
+      "aliases": [
+        "notification",
+        "alarm"
+      ],
+      "searchTerms": [
+        "alarm",
+        "alert",
+        "announcement",
+        "bell",
+        "communication",
+        "notification",
+        "reminder",
+        "ring"
+      ],
+      "motionLevel": "moderate",
+      "featured": true
+    },
+    {
+      "name": "Folder",
+      "slug": "folder",
+      "category": "files",
+      "style": "outline",
+      "description": "A folder whose flap lifts open and settles while you hover it",
+      "tags": [
+        "directory",
+        "file",
+        "storage",
+        "archive",
+        "documents"
+      ],
+      "aliases": [
+        "directory"
+      ],
+      "searchTerms": [
+        "archive",
+        "directory",
+        "documents",
+        "file",
+        "files",
+        "folder",
+        "storage"
+      ],
+      "motionLevel": "subtle",
+      "featured": true
+    },
+    {
+      "name": "Heart",
+      "slug": "heart",
+      "category": "social",
+      "style": "outline",
+      "description": "A heart that beats twice and keeps going while you hover",
+      "tags": [
+        "like",
+        "favourite",
+        "favorite",
+        "love",
+        "save",
+        "wishlist"
+      ],
+      "aliases": [
+        "like",
+        "favourite"
+      ],
+      "searchTerms": [
+        "favorite",
+        "favourite",
+        "heart",
+        "like",
+        "love",
+        "save",
+        "social",
+        "wishlist"
+      ],
+      "motionLevel": "expressive",
+      "featured": true
+    }
+  ]
 }

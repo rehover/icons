@@ -94,6 +94,30 @@ describe("init", () => {
     expect((await readConfig(projectDir))?.runtimeImport).toBe("../runtime");
   });
 
+  it("does not pin a registry URL, so installs use the bundled copy", async () => {
+    await setup();
+
+    // Writing a URL here would send every later `add` to the network and
+    // discard the offline, reproducible install the bundled registry provides.
+    expect((await readConfig(projectDir))?.registryUrl).toBeUndefined();
+  });
+
+  it("records a registry URL when the user asks for one", async () => {
+    await init({
+      cwd: projectDir,
+      yes: true,
+      // `package` mode so this exercises the config write without init
+      // reaching for the runtime manifest over a network that isn't there.
+      runtime: "package",
+      registry: "https://icons.internal.example.com/r",
+      install: false,
+    });
+
+    expect((await readConfig(projectDir))?.registryUrl).toBe(
+      "https://icons.internal.example.com/r",
+    );
+  });
+
   it("refuses to clobber an existing config without --force", async () => {
     await setup();
 

@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   AnimationIr,
   Ease,
   PartIr,
@@ -91,15 +91,26 @@ export function toMotionVariants(part: PartIr): Variants {
  * just quietly wrong.
  */
 export function toTransformStyle(part: PartIr): {
-  transformBox: "fill-box";
-  originX: number;
-  originY: number;
+  transformBox: "fill-box" | "view-box";
+  originX: number | string;
+  originY: number | string;
 } {
-  return {
-    transformBox: "fill-box",
-    originX: part.origin.x,
-    originY: part.origin.y,
-  };
+  // Canvas origins are absolute points in the 24-unit viewBox, so the transform
+  // box has to be the viewport rather than the element — that is the whole
+  // reason the space is tracked. Motion passes string origins through as CSS
+  // lengths and treats bare numbers as fractions, which lines up exactly with
+  // the two cases here.
+  return part.origin.space === "canvas"
+    ? {
+        transformBox: "view-box",
+        originX: `${part.origin.x}px`,
+        originY: `${part.origin.y}px`,
+      }
+    : {
+        transformBox: "fill-box",
+        originX: part.origin.x,
+        originY: part.origin.y,
+      };
 }
 
 /** How long a reduced-motion acknowledgement lasts. Short and unobtrusive. */

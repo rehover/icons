@@ -1,8 +1,9 @@
-﻿import { REST_STATE } from "./types/index.js";
+import { REST_STATE } from "./types/index.js";
 import { describe, expect, it } from "vitest";
 import { type AnimationSpec, compileAnimation } from "./compile.js";
 import { RehoverCompileError } from "./errors.js";
 import { fade, follow, keyframes, pulse, shift, swing } from "./gestures.js";
+import { at } from "./types/index.js";
 
 /**
  * The compiler is the piece most worth testing exhaustively: it is pure, it is
@@ -231,7 +232,7 @@ describe("part and origin validation", () => {
       states: { rest: {}, active: { body: swing({ angle: 12 }) } },
     });
 
-    expect(ir.parts.body?.origin).toEqual({ x: 0.5, y: 0.5 });
+    expect(ir.parts.body?.origin).toEqual({ space: "bbox", x: 0.5, y: 0.5 });
   });
 
   it("resolves a named origin to normalised bounding-box coordinates", () => {
@@ -239,7 +240,43 @@ describe("part and origin validation", () => {
       states: { rest: {}, active: { lid: swing({ angle: -24, origin: "bottomLeft" }) } },
     });
 
-    expect(ir.parts.lid?.origin).toEqual({ x: 0, y: 1 });
+    expect(ir.parts.lid?.origin).toEqual({ space: "bbox", x: 0, y: 1 });
+  });
+
+  it("carries a canvas origin through to the IR", () => {
+    const ir = compile({
+      states: { rest: {}, active: { body: swing({ angle: 12, origin: at(12, 3) }) } },
+    });
+
+    expect(ir.parts.body?.origin).toEqual({ space: "canvas", x: 12, y: 3 });
+  });
+
+  it("rejects the same part pivoting in different spaces across states", () => {
+    expect(() =>
+      compile({
+        states: {
+          rest: {},
+          active: { body: swing({ angle: 12, origin: "top" }) },
+          loading: { body: swing({ angle: 4, origin: at(12, 3) }) },
+        },
+      }),
+    ).toThrow(/pivots from one point/);
+  });
+
+  it("propagates a canvas origin to a part that follows it", () => {
+    const ir = compile({
+      states: {
+        rest: {},
+        active: {
+          body: swing({ angle: 12, origin: at(12, 3) }),
+          clapper: follow("body", { lag: 80 }),
+        },
+      },
+    });
+
+    // The follower must share the pivot, or the two parts stop reading as one
+    // rigid body — which is the entire point of a clapper hanging in a bell.
+    expect(ir.parts.clapper?.origin).toEqual({ space: "canvas", x: 12, y: 3 });
   });
 });
 

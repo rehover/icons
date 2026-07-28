@@ -1,4 +1,4 @@
-﻿import type { AnimationIr } from "./types/index.js";
+import type { AnimationIr } from "./types/index.js";
 import { type AnimationSpec, compileAnimation } from "./compile.js";
 import type { Paths } from "./paths.js";
 

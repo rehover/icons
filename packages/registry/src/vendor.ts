@@ -19,6 +19,9 @@ import { RUNTIME_SRC_DIR } from "./locations.js";
 /** Not shipped: tests are ours, not the user's. */
 const EXCLUDED = /\.test\.tsx?$/;
 
+/** Escaped rather than written literally, so no editor can eat it. */
+const BOM = "﻿";
+
 /**
  * Imports a vendored file is allowed to make.
  *
@@ -48,8 +51,17 @@ async function walk(root: string, prefix = ""): Promise<string[]> {
   return nested.flat().sort();
 }
 
-/** Reject any import a user's project could not resolve. */
+/** Reject anything that would land in a user's project as invalid source. */
 function assertPortable(relativePath: string, source: string): void {
+  // A BOM anywhere but the very start is an invalid character in a TS file.
+  // Position 0 is handled by the caller; this catches the rest.
+  const strayBom = source.indexOf(BOM, 1);
+  if (strayBom !== -1) {
+    throw new Error(
+      `runtime/${relativePath} contains a byte-order mark at offset ${strayBom}, which is not valid mid-file.`,
+    );
+  }
+
   for (const match of source.matchAll(IMPORT_SOURCE_PATTERN)) {
     const specifier = match[1];
     if (specifier === undefined) continue;
@@ -82,9 +94,22 @@ export async function collectRuntimeFiles(): Promise<RegistryFile[]> {
 
       assertPortable(relativePath, body);
 
-      // Normalised so a Windows checkout and a Linux checkout produce byte
-      // identical registry output, and the hashes agree across machines.
-      const normalised = body.replace(/\r\n/g, "\n");
+      /*
+       * Normalised so a Windows checkout and a Linux checkout produce byte
+       * identical registry output, and the hashes agree across machines.
+       *
+       * The BOM strip is not hypothetical. `readFile(…, "utf8")` keeps a
+       * leading U+FEFF in the returned string, and since a provenance header is
+       * prepended afterwards, that BOM ends up *in the middle* of the emitted
+       * file — an invalid character in the user's source tree, arriving from a
+       * file they never touched. Any editor or script that saves as "UTF-8 with
+       * BOM" reintroduces this upstream, so it is defended against here rather
+       * than assumed away.
+       */
+      const normalised = (body.startsWith(BOM) ? body.slice(BOM.length) : body).replace(
+        /\r\n/g,
+        "\n",
+      );
       const hash = createHash("sha256").update(normalised).digest("hex");
 
       return {

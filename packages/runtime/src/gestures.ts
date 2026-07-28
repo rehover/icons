@@ -1,4 +1,4 @@
-﻿import type { AnimatableProp, KeyframeValue, OriginInput } from "./types/index.js";
+import type { AnimatableProp, KeyframeValue, OriginInput } from "./types/index.js";
 import type { EaseInput } from "./easing.js";
 
 /**

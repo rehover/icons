@@ -1,4 +1,4 @@
-﻿import type { Ease } from "./types/index.js";
+import type { Ease } from "./types/index.js";
 
 /**
  * Named easing curves.

@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "name": "Heart",
+    "slug": "heart",
+    "category": "social",
+    "style": "outline",
+    "description": "A heart that beats twice and keeps going while you hover",
+    "tags": [
+      "like",
+      "favourite",
+      "favorite",
+      "love",
+      "save",
+      "wishlist"
+    ],
+    "aliases": [
+      "like",
+      "favourite"
+    ],
+    "searchTerms": [
+      "favorite",
+      "favourite",
+      "heart",
+      "like",
+      "love",
+      "save",
+      "social",
+      "wishlist"
+    ],
+    "motionLevel": "expressive",
+    "featured": true,
+    "createdAt": "2026-07-28",
+    "updatedAt": "2026-07-28"
+  },
+  "paths": {
+    "body": {
+      "shape": {
+        "kind": "path",
+        "d": "M12 20.5 3.9 12.4a5 5 0 0 1 7.1-7l1 1 1-1a5 5 0 0 1 7.1 7z"
+      },
+      "filled": false,
+      "order": 0
+    }
+  },
+  "animation": {
+    "version": 1,
+    "trigger": "hover",
+    "initialState": "rest",
+    "reducedMotion": "static",
+    "states": [
+      "rest",
+      "active"
+    ],
+    "parts": {
+      "body": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "scale": 1,
+              "y": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "scale": [
+                1,
+                1.16,
+                0.97,
+                1.08,
+                1
+              ],
+              "y": [
+                0,
+                -1,
+                0.1875,
+                -0.5,
+                0
+              ]
+            },
+            "transition": {
+              "duration": 680,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.22,
+                  1,
+                  0.36,
+                  1
+                ]
+              },
+              "repeat": -1,
+              "repeatType": "loop"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Heart.tsx",
+      "content": "// @rehover heart v0.1.0 a1377919a2c4ce891e0f137313dff4c5973028e0fb5a36a4b14d3ec23b4cbbb8\n\"use client\";\n\n/**\n * Heart — A heart that beats twice and keeps going while you hover\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  createIcon,\n  defineAnimation,\n  definePaths,\n  path,\n  pulse,\n} from \"@/components/rehover/runtime\";\n\n/**\n * Heart's anatomy.\n *\n * One part. A heartbeat is a whole-body motion — splitting the shape into\n * lobes would let them beat fractionally out of step, which reads as a\n * rendering glitch rather than a pulse.\n *\n * Drawn as two arcs meeting at a notch, symmetrical about x = 12, so scaling\n * from the centre stays balanced.\n */\nconst paths = definePaths({\n  body: path(\"M12 20.5 3.9 12.4a5 5 0 0 1 7.1-7l1 1 1-1a5 5 0 0 1 7.1 7z\"),\n});\n\n/**\n * How Heart moves.\n *\n * A double beat — lub-dub — that keeps going while the pointer stays.\n *\n * The scale waypoints are deliberately asymmetric: a strong contraction, a dip\n * below rest, then a weaker echo before settling. Even spacing produces a\n * throb, not a heartbeat; the second beat has to be visibly smaller than the\n * first or the whole thing reads as mechanical.\n *\n * `lift` is not a second hand-authored array. The compiler derives the vertical\n * envelope from the scale profile, so the heart is highest at exactly the\n * moment it is largest, and retuning the beat cannot leave the two out of sync.\n *\n * `repeat: \"whileActive\"` because a heart that beats once and stops looks like\n * it has died.\n */\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      body: pulse({\n        scale: [1, 1.16, 0.97, 1.08, 1],\n        lift: -1,\n        duration: 680,\n        repeat: \"whileActive\",\n      }),\n    },\n  },\n});\n\nexport const Heart = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"Heart\",\n});\n\nexport default Heart;\n",
+      "hash": "a1377919a2c4ce891e0f137313dff4c5973028e0fb5a36a4b14d3ec23b4cbbb8",
+      "target": "icons"
+    }
+  ],
+  "runtimeImport": "@/components/rehover/runtime",
+  "dependencies": [
+    "motion"
+  ],
+  "runtimeVersion": "0.1.0"
+}

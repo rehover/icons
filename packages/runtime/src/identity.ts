@@ -1,4 +1,4 @@
-﻿import type { AnimatableProp } from "./types/index.js";
+import type { AnimatableProp } from "./types/index.js";
 
 /**
  * The value each animatable property holds when nothing is happening.

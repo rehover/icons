@@ -11,6 +11,7 @@ import {
   type TransitionIr,
   type Trigger,
   resolveOrigin,
+  sameOrigin,
 } from "./types/index.js";
 import { isSpring, resolveEase } from "./easing.js";
 import { RehoverCompileError } from "./errors.js";
@@ -413,14 +414,14 @@ export function compileAnimation(
   }
 
   for (const partId of allPartIds) {
-    let origin: Origin = { x: 0.5, y: 0.5 };
+    let origin: Origin = { space: "bbox", x: 0.5, y: 0.5 };
     let originSetBy: string | null = null;
 
     for (const [stateName, state] of compiled) {
       const declared = state.origins[partId];
       if (declared === undefined) continue;
 
-      if (originSetBy !== null && (declared.x !== origin.x || declared.y !== origin.y)) {
+      if (originSetBy !== null && !sameOrigin(declared, origin)) {
         throw new RehoverCompileError(
           `declares different origins in "${originSetBy}" and "${stateName}"; a part pivots from one point`,
           { part: partId },

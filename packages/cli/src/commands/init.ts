@@ -26,9 +26,6 @@ export interface InitOptions {
   force?: boolean;
 }
 
-/** The default public registry. Overridable for private mirrors. */
-const DEFAULT_REGISTRY_URL = "https://rehover.dev/r";
-
 export async function init(options: InitOptions): Promise<void> {
   const root = await findProjectRoot(options.cwd);
   const existing = await readConfig(root);
@@ -76,7 +73,12 @@ export async function init(options: InitOptions): Promise<void> {
     iconsDir,
     ...(runtimeMode === "vendor" ? { runtimeDir } : {}),
     runtimeImport,
-    registryUrl: DEFAULT_REGISTRY_URL,
+    // Only recorded when the user asked for a specific registry. Left absent,
+    // every command uses the copy bundled into the CLI — no network, no
+    // hosting dependency, and the same result on every machine.
+    ...(options.registry !== undefined && /^https?:\/\//.test(options.registry)
+      ? { registryUrl: options.registry }
+      : {}),
     icons: [],
   };
 

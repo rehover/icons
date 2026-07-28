@@ -129,38 +129,68 @@ export type Ease =
   | { type: "spring"; stiffness: number; damping: number; mass: number };
 
 /**
- * Where a part's transforms pivot from, in normalised bounding-box space.
+ * Where a part's transforms pivot from.
  *
- * `{ x: 0.5, y: 0 }` is the top-centre of *that part's own* bounding box, not
- * the icon's. The renderer achieves this with `transform-box: fill-box`, which
- * is why a bell can swing from its mount rather than from the middle of the
- * 24x24 canvas. Getting this wrong is the single most common way animated icon
- * sets end up looking subtly broken.
+ * Two coordinate spaces, because icons genuinely need both.
+ *
+ * `bbox` is normalised 0..1 within *that part's own* bounding box, so `top`
+ * means the top of the shape whatever size or position it has. This is what
+ * most parts want — a folder lid hinges at its own bottom-left corner, and the
+ * author should not have to know where that lands on the canvas.
+ *
+ * `canvas` is absolute units in the 24x24 viewBox, and it exists for the case
+ * bbox cannot express: parts that must pivot around a point outside themselves.
+ * A bell's clapper hangs inside the bell and swings around the bell's *mount*;
+ * pivoting it at its own centre makes it rock in place while the bell swings
+ * around it. Any icon where several parts move as one rigid body needs this.
+ *
+ * Getting pivots wrong is the single most common way animated icon sets end up
+ * looking subtly broken, which is why this is modelled explicitly rather than
+ * left to whatever `transform-origin` happens to do.
  */
-export interface Origin {
-  x: number;
-  y: number;
-}
+export type Origin =
+  | { space: "bbox"; x: number; y: number }
+  | { space: "canvas"; x: number; y: number };
 
-/** Human-friendly origin names, resolved to coordinates at compile time. */
+/** Human-friendly bounding-box origins, resolved at compile time. */
 export const NAMED_ORIGINS = {
-  center: { x: 0.5, y: 0.5 },
-  top: { x: 0.5, y: 0 },
-  bottom: { x: 0.5, y: 1 },
-  left: { x: 0, y: 0.5 },
-  right: { x: 1, y: 0.5 },
-  topLeft: { x: 0, y: 0 },
-  topRight: { x: 1, y: 0 },
-  bottomLeft: { x: 0, y: 1 },
-  bottomRight: { x: 1, y: 1 },
+  center: { space: "bbox", x: 0.5, y: 0.5 },
+  top: { space: "bbox", x: 0.5, y: 0 },
+  bottom: { space: "bbox", x: 0.5, y: 1 },
+  left: { space: "bbox", x: 0, y: 0.5 },
+  right: { space: "bbox", x: 1, y: 0.5 },
+  topLeft: { space: "bbox", x: 0, y: 0 },
+  topRight: { space: "bbox", x: 1, y: 0 },
+  bottomLeft: { space: "bbox", x: 0, y: 1 },
+  bottomRight: { space: "bbox", x: 1, y: 1 },
 } as const satisfies Record<string, Origin>;
 
 export type NamedOrigin = keyof typeof NAMED_ORIGINS;
 
-/** Either a named origin or explicit normalised coordinates. */
+/** Either a named bounding-box origin or an explicit one. */
 export type OriginInput = NamedOrigin | Origin;
 
-/** Resolve an origin input to concrete normalised coordinates. */
+/**
+ * A pivot at an absolute point on the 24x24 canvas.
+ *
+ * ```ts
+ * body:    swing({ angle: 12, origin: at(12, 3) }),
+ * clapper: follow("body", { lag: 80 }),
+ * ```
+ *
+ * Use this when parts must move as one rigid body. Everything else should
+ * prefer a named origin, which survives the shape being redrawn.
+ */
+export function at(x: number, y: number): Origin {
+  return { space: "canvas", x, y };
+}
+
+/** Resolve an origin input to concrete coordinates. */
 export function resolveOrigin(input: OriginInput): Origin {
   return typeof input === "string" ? NAMED_ORIGINS[input] : input;
+}
+
+/** Whether two origins describe the same pivot. */
+export function sameOrigin(a: Origin, b: Origin): boolean {
+  return a.space === b.space && a.x === b.x && a.y === b.y;
 }

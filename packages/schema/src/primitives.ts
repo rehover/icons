@@ -1,4 +1,9 @@
-import { ANIMATABLE_PROPS, REDUCED_MOTION_STRATEGIES, TRIGGERS } from "@rehover/runtime/types";
+import {
+  ANIMATABLE_PROPS,
+  ICON_VIEWBOX_SIZE,
+  REDUCED_MOTION_STRATEGIES,
+  TRIGGERS,
+} from "@rehover/runtime/types";
 import { z } from "zod";
 
 /**
@@ -77,8 +82,23 @@ export const easeSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
-/** A transform pivot, in normalised bounding-box space. */
-export const originSchema = z.object({
-  x: z.number().min(0).max(1),
-  y: z.number().min(0).max(1),
-});
+/**
+ * A transform pivot.
+ *
+ * The two spaces have genuinely different valid ranges — normalised for a
+ * bounding box, canvas units for the viewBox — so they are validated
+ * separately rather than sharing one permissive bound that would let a
+ * fraction slip through where a coordinate was meant.
+ */
+export const originSchema = z.discriminatedUnion("space", [
+  z.object({
+    space: z.literal("bbox"),
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+  }),
+  z.object({
+    space: z.literal("canvas"),
+    x: z.number().min(0).max(ICON_VIEWBOX_SIZE),
+    y: z.number().min(0).max(ICON_VIEWBOX_SIZE),
+  }),
+]);

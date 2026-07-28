@@ -1,4 +1,4 @@
-﻿import type { AnimationIr, PartIr, TransitionIr } from "../types/index.js";
+import type { AnimationIr, PartIr, TransitionIr } from "../types/index.js";
 import { describe, expect, it } from "vitest";
 import {
   applyReducedMotion,
@@ -57,16 +57,28 @@ describe("toMotionTransition", () => {
 });
 
 describe("toTransformStyle", () => {
-  it("pins transforms to the part's own bounding box", () => {
-    const part: PartIr = { origin: { x: 0.5, y: 0 }, states: {} };
+  it("pins a bbox origin to the part's own bounding box", () => {
+    const part: PartIr = { origin: { space: "bbox", x: 0.5, y: 0 }, states: {} };
 
-    // `fill-box` is what lets a bell swing from its mount rather than from the
-    // centre of the 24x24 canvas. The origin goes through Motion's own
-    // originX/originY because Motion overwrites a raw `transformOrigin`.
+    // `fill-box` is what lets a folder lid hinge at its own corner whatever
+    // size the shape is. The origin goes through Motion's own originX/originY
+    // because Motion overwrites a raw `transformOrigin`.
     expect(toTransformStyle(part)).toEqual({
       transformBox: "fill-box",
       originX: 0.5,
       originY: 0,
+    });
+  });
+
+  it("pins a canvas origin to the viewBox", () => {
+    const part: PartIr = { origin: { space: "canvas", x: 12, y: 3 }, states: {} };
+
+    // A bell's clapper has to swing around the bell's mount, which is nowhere
+    // near the clapper's own bounding box. Only viewBox coordinates can say so.
+    expect(toTransformStyle(part)).toEqual({
+      transformBox: "view-box",
+      originX: "12px",
+      originY: "3px",
     });
   });
 });
@@ -74,7 +86,7 @@ describe("toTransformStyle", () => {
 describe("toMotionVariants", () => {
   it("builds one variant per state with its transition attached", () => {
     const part: PartIr = {
-      origin: { x: 0.5, y: 0.5 },
+      origin: { space: "bbox", x: 0.5, y: 0.5 },
       states: {
         rest: { keyframes: { rotate: 0 }, transition: transition({ duration: 260 }) },
         active: { keyframes: { rotate: [0, 12, 0] }, transition: transition() },
@@ -97,7 +109,7 @@ describe("applyReducedMotion", () => {
     states: ["rest", "active"],
     parts: {
       body: {
-        origin: { x: 0.5, y: 0 },
+        origin: { space: "bbox", x: 0.5, y: 0 },
         states: {
           rest: { keyframes: { rotate: 0 }, transition: transition() },
           active: {
@@ -130,6 +142,6 @@ describe("applyReducedMotion", () => {
   });
 
   it("preserves each part's origin", () => {
-    expect(applyReducedMotion(ir, "static").parts.body?.origin).toEqual({ x: 0.5, y: 0 });
+    expect(applyReducedMotion(ir, "static").parts.body?.origin).toEqual({ space: "bbox", x: 0.5, y: 0 });
   });
 });
