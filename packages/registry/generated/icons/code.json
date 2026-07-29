@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "name": "Code",
+    "slug": "code",
+    "category": "general",
+    "style": "outline",
+    "description": "Paired angle brackets representing source code",
+    "tags": [
+      "code",
+      "programming",
+      "development",
+      "brackets"
+    ],
+    "aliases": [
+      "angle-brackets",
+      "programming",
+      "development"
+    ],
+    "searchTerms": [
+      "angle-brackets",
+      "brackets",
+      "code",
+      "development",
+      "general",
+      "programming"
+    ],
+    "motionLevel": "subtle",
+    "featured": false,
+    "createdAt": "2026-07-29",
+    "updatedAt": "2026-07-29"
+  },
+  "paths": {
+    "leftBracket": {
+      "shape": {
+        "kind": "path",
+        "d": "M10 17.5 L5.5 12 L10 6.5"
+      },
+      "filled": false,
+      "order": 0
+    },
+    "rightBracket": {
+      "shape": {
+        "kind": "path",
+        "d": "M14 6.5 L18.5 12 L14 17.5"
+      },
+      "filled": false,
+      "order": 1
+    }
+  },
+  "animation": {
+    "version": 1,
+    "trigger": "hover",
+    "initialState": "rest",
+    "reducedMotion": "static",
+    "states": [
+      "rest",
+      "active"
+    ],
+    "parts": {
+      "leftBracket": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "x": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "x": -2.5
+            },
+            "transition": {
+              "duration": 350,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "rightBracket": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "x": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "x": 2.5
+            },
+            "transition": {
+              "duration": 350,
+              "delay": 40,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Code.tsx",
+      "content": "// @rehover code v0.1.0 c046bdeae07275562e08fa347a6583b24e2d447ebb89218d050890ac5b384a08\n\"use client\";\n\n/**\n * Code — Paired angle brackets representing source code\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  createIcon,\n  defineAnimation,\n  definePaths,\n  path,\n  shift,\n} from \"@/components/rehover/runtime\";\n\nconst paths = definePaths({\n  leftBracket: path(\"M10 17.5 L5.5 12 L10 6.5\"),\n  rightBracket: path(\"M14 6.5 L18.5 12 L14 17.5\"),\n});\n\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      leftBracket: shift({ x: -2.5, duration: 350, ease: \"smooth\" }),\n      rightBracket: shift({ x: 2.5, duration: 350, ease: \"smooth\", delay: 40 }),\n    },\n  },\n});\n\nexport const Code = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"Code\",\n});\n\nexport default Code;\n",
+      "hash": "c046bdeae07275562e08fa347a6583b24e2d447ebb89218d050890ac5b384a08",
+      "target": "icons"
+    }
+  ],
+  "runtimeImport": "@/components/rehover/runtime",
+  "dependencies": [
+    "motion"
+  ],
+  "runtimeVersion": "0.1.0"
+}

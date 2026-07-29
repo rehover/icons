@@ -2,6 +2,7 @@
 
 import type { IconDefinition } from "../src/define-icon.js";
 import Bell from "../src/icons/Bell/index.js";
+import Code from "../src/icons/Code/index.js";
 import Download from "../src/icons/Download/index.js";
 import Folder from "../src/icons/Folder/index.js";
 import FullScreen from "../src/icons/FullScreen/index.js";
@@ -10,10 +11,12 @@ import Heart from "../src/icons/Heart/index.js";
 import Logout from "../src/icons/Logout/index.js";
 import Stacks from "../src/icons/Stacks/index.js";
 import Upload from "../src/icons/Upload/index.js";
+import Wifi from "../src/icons/Wifi/index.js";
 
 /** Every icon in the registry, keyed by slug. */
 export const icons = {
   "bell": Bell,
+  "code": Code,
   "download": Download,
   "folder": Folder,
   "full-screen": FullScreen,
@@ -22,8 +25,9 @@ export const icons = {
   "logout": Logout,
   "stacks": Stacks,
   "upload": Upload,
+  "wifi": Wifi,
 } satisfies Record<string, IconDefinition>;
 
 export type IconSlug = keyof typeof icons;
 
-export { Bell, Download, Folder, FullScreen, FullScreenExit, Heart, Logout, Stacks, Upload };
+export { Bell, Code, Download, Folder, FullScreen, FullScreenExit, Heart, Logout, Stacks, Upload, Wifi };

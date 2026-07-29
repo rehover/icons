@@ -1,0 +1,243 @@
+{
+  "metadata": {
+    "name": "Wifi",
+    "slug": "wifi",
+    "category": "general",
+    "style": "outline",
+    "description": "A wireless network connection signal emitting outward",
+    "tags": [
+      "internet",
+      "connection",
+      "network",
+      "signal",
+      "wireless",
+      "broadcast",
+      "online"
+    ],
+    "aliases": [
+      "wi-fi",
+      "wlan"
+    ],
+    "searchTerms": [
+      "broadcast",
+      "connection",
+      "general",
+      "internet",
+      "network",
+      "online",
+      "signal",
+      "wi-fi",
+      "wifi",
+      "wireless",
+      "wlan"
+    ],
+    "motionLevel": "subtle",
+    "featured": false,
+    "createdAt": "2026-07-29",
+    "updatedAt": "2026-07-29"
+  },
+  "paths": {
+    "outerArc": {
+      "shape": {
+        "kind": "path",
+        "d": "M5 13a10 10 0 0 1 14 0"
+      },
+      "filled": false,
+      "order": 0
+    },
+    "innerArc": {
+      "shape": {
+        "kind": "path",
+        "d": "M8.5 16.5a5 5 0 0 1 7 0"
+      },
+      "filled": false,
+      "order": 1
+    },
+    "dot": {
+      "shape": {
+        "kind": "path",
+        "d": "M12 20.5v-1"
+      },
+      "filled": false,
+      "order": 2
+    }
+  },
+  "animation": {
+    "version": 1,
+    "trigger": "hover",
+    "initialState": "rest",
+    "reducedMotion": "static",
+    "states": [
+      "rest",
+      "active"
+    ],
+    "parts": {
+      "dot": {
+        "origin": {
+          "space": "canvas",
+          "x": 12,
+          "y": 20
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "scale": 1,
+              "y": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "scale": 1.3,
+              "y": -3
+            },
+            "transition": {
+              "duration": 500,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.22,
+                  1,
+                  0.36,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "innerArc": {
+        "origin": {
+          "space": "canvas",
+          "x": 12,
+          "y": 20
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "scale": 1,
+              "y": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "scale": 1.39,
+              "y": -3.9
+            },
+            "transition": {
+              "duration": 500,
+              "delay": 80,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.22,
+                  1,
+                  0.36,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "outerArc": {
+        "origin": {
+          "space": "canvas",
+          "x": 12,
+          "y": 20
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "scale": 1,
+              "y": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "scale": 1.4485,
+              "y": -4.485
+            },
+            "transition": {
+              "duration": 500,
+              "delay": 170,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.22,
+                  1,
+                  0.36,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Wifi.tsx",
+      "content": "// @rehover wifi v0.1.0 714286a03c0bf973ae141a5bad86bbcdc0f94dab9244d190a0b22b29272c399e\n\"use client\";\n\n/**\n * Wifi — A wireless network connection signal emitting outward\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  at,\n  createIcon,\n  defineAnimation,\n  definePaths,\n  follow,\n  path,\n  pulse,\n} from \"@/components/rehover/runtime\";\n\nconst paths = definePaths({\n  outerArc: path(\"M5 13a10 10 0 0 1 14 0\"),\n  innerArc: path(\"M8.5 16.5a5 5 0 0 1 7 0\"),\n  dot: path(\"M12 20.5v-1\"),\n});\n\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      dot: pulse({\n        scale: 1.3,\n        lift: -3,\n        origin: at(12, 20),\n        duration: 500,\n      }),\n      innerArc: follow(\"dot\", {\n        lag: 80,\n        gain: 1.3,\n      }),\n      outerArc: follow(\"innerArc\", {\n        lag: 90,\n        gain: 1.15,\n      }),\n    },\n  },\n});\n\nexport const Wifi = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"Wifi\",\n});\n\nexport default Wifi;\n",
+      "hash": "714286a03c0bf973ae141a5bad86bbcdc0f94dab9244d190a0b22b29272c399e",
+      "target": "icons"
+    }
+  ],
+  "runtimeImport": "@/components/rehover/runtime",
+  "dependencies": [
+    "motion"
+  ],
+  "runtimeVersion": "0.1.0"
+}

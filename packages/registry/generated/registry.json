@@ -34,6 +34,34 @@
       "featured": true
     },
     {
+      "name": "Code",
+      "slug": "code",
+      "category": "general",
+      "style": "outline",
+      "description": "Paired angle brackets representing source code",
+      "tags": [
+        "code",
+        "programming",
+        "development",
+        "brackets"
+      ],
+      "aliases": [
+        "angle-brackets",
+        "programming",
+        "development"
+      ],
+      "searchTerms": [
+        "angle-brackets",
+        "brackets",
+        "code",
+        "development",
+        "general",
+        "programming"
+      ],
+      "motionLevel": "subtle",
+      "featured": false
+    },
+    {
       "name": "Download",
       "slug": "download",
       "category": "general",
@@ -265,6 +293,41 @@
         "general",
         "send",
         "upload"
+      ],
+      "motionLevel": "subtle",
+      "featured": false
+    },
+    {
+      "name": "Wifi",
+      "slug": "wifi",
+      "category": "general",
+      "style": "outline",
+      "description": "A wireless network connection signal emitting outward",
+      "tags": [
+        "internet",
+        "connection",
+        "network",
+        "signal",
+        "wireless",
+        "broadcast",
+        "online"
+      ],
+      "aliases": [
+        "wi-fi",
+        "wlan"
+      ],
+      "searchTerms": [
+        "broadcast",
+        "connection",
+        "general",
+        "internet",
+        "network",
+        "online",
+        "signal",
+        "wi-fi",
+        "wifi",
+        "wireless",
+        "wlan"
       ],
       "motionLevel": "subtle",
       "featured": false
