@@ -1,0 +1,250 @@
+{
+  "metadata": {
+    "name": "Stacks",
+    "slug": "stacks",
+    "category": "general",
+    "style": "outline",
+    "description": "Three stacked layers that ripple outward on hover",
+    "tags": [
+      "layers",
+      "stack",
+      "database",
+      "collection"
+    ],
+    "aliases": [
+      "layers",
+      "database"
+    ],
+    "searchTerms": [
+      "collection",
+      "database",
+      "general",
+      "layers",
+      "stack",
+      "stacks"
+    ],
+    "motionLevel": "subtle",
+    "featured": false,
+    "createdAt": "2026-07-29",
+    "updatedAt": "2026-07-29"
+  },
+  "paths": {
+    "topLayer": {
+      "shape": {
+        "kind": "path",
+        "d": "M4 7l8-4 8 4"
+      },
+      "filled": false,
+      "order": 0
+    },
+    "middleLayer": {
+      "shape": {
+        "kind": "path",
+        "d": "M4 12l8 4 8-4"
+      },
+      "filled": false,
+      "order": 1
+    },
+    "bottomLayer": {
+      "shape": {
+        "kind": "path",
+        "d": "M4 17l8 4 8-4"
+      },
+      "filled": false,
+      "order": 2
+    }
+  },
+  "animation": {
+    "version": 1,
+    "trigger": "hover",
+    "initialState": "rest",
+    "reducedMotion": "static",
+    "states": [
+      "rest",
+      "active"
+    ],
+    "parts": {
+      "topLayer": {
+        "origin": {
+          "space": "canvas",
+          "x": 12,
+          "y": 7
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "rotate": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "rotate": [
+                0,
+                -8,
+                4.8,
+                -2.88,
+                1.728,
+                0
+              ]
+            },
+            "transition": {
+              "duration": 600,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "middleLayer": {
+        "origin": {
+          "space": "canvas",
+          "x": 12,
+          "y": 7
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "rotate": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "rotate": [
+                0,
+                -7.2,
+                4.32,
+                -2.592,
+                1.5552,
+                0
+              ]
+            },
+            "transition": {
+              "duration": 600,
+              "delay": 100,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "bottomLayer": {
+        "origin": {
+          "space": "canvas",
+          "x": 12,
+          "y": 7
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "rotate": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "rotate": [
+                0,
+                -5.76,
+                3.456,
+                -2.0736,
+                1.2442,
+                0
+              ]
+            },
+            "transition": {
+              "duration": 600,
+              "delay": 200,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Stacks.tsx",
+      "content": "// @rehover stacks v0.1.0 17c762c8971a85a34b40484a5cb977fa709b2c166ab89bb12905b243e31022f2\n\"use client\";\n\n/**\n * Stacks — Three stacked layers that ripple outward on hover\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  at,\n  createIcon,\n  defineAnimation,\n  definePaths,\n  follow,\n  path,\n  swing,\n} from \"@/components/rehover/runtime\";\n\nconst paths = definePaths({\n  topLayer: path(\"M4 7l8-4 8 4\"),\n  middleLayer: path(\"M4 12l8 4 8-4\"),\n  bottomLayer: path(\"M4 17l8 4 8-4\"),\n});\n\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      topLayer: swing({ angle: -8, origin: at(12, 7), cycles: 2, duration: 600 }),\n      middleLayer: follow(\"topLayer\", { lag: 100, gain: 0.9 }),\n      bottomLayer: follow(\"middleLayer\", { lag: 100, gain: 0.8 }),\n    },\n  },\n});\n\nexport const Stacks = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"Stacks\",\n});\n\nexport default Stacks;\n",
+      "hash": "17c762c8971a85a34b40484a5cb977fa709b2c166ab89bb12905b243e31022f2",
+      "target": "icons"
+    }
+  ],
+  "runtimeImport": "@/components/rehover/runtime",
+  "dependencies": [
+    "motion"
+  ],
+  "runtimeVersion": "0.1.0"
+}

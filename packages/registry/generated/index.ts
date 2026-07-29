@@ -8,6 +8,7 @@ import FullScreen from "../src/icons/FullScreen/index.js";
 import FullScreenExit from "../src/icons/FullScreenExit/index.js";
 import Heart from "../src/icons/Heart/index.js";
 import Logout from "../src/icons/Logout/index.js";
+import Stacks from "../src/icons/Stacks/index.js";
 import Upload from "../src/icons/Upload/index.js";
 
 /** Every icon in the registry, keyed by slug. */
@@ -19,9 +20,10 @@ export const icons = {
   "full-screen-exit": FullScreenExit,
   "heart": Heart,
   "logout": Logout,
+  "stacks": Stacks,
   "upload": Upload,
 } satisfies Record<string, IconDefinition>;
 
 export type IconSlug = keyof typeof icons;
 
-export { Bell, Download, Folder, FullScreen, FullScreenExit, Heart, Logout, Upload };
+export { Bell, Download, Folder, FullScreen, FullScreenExit, Heart, Logout, Stacks, Upload };

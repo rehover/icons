@@ -216,6 +216,33 @@
       "featured": false
     },
     {
+      "name": "Stacks",
+      "slug": "stacks",
+      "category": "general",
+      "style": "outline",
+      "description": "Three stacked layers that ripple outward on hover",
+      "tags": [
+        "layers",
+        "stack",
+        "database",
+        "collection"
+      ],
+      "aliases": [
+        "layers",
+        "database"
+      ],
+      "searchTerms": [
+        "collection",
+        "database",
+        "general",
+        "layers",
+        "stack",
+        "stacks"
+      ],
+      "motionLevel": "subtle",
+      "featured": false
+    },
+    {
       "name": "Upload",
       "slug": "upload",
       "category": "general",
