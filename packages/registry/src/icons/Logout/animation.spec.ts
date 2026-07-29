@@ -1,5 +1,4 @@
-// animation.spec.ts
-import { defineAnimation, shift } from "@rehover/runtime/compiler";
+import { defineAnimation, follow, shift } from "@rehover/runtime/compiler";
 import { paths } from "./paths.js";
 
 export default defineAnimation(paths, {
@@ -8,7 +7,8 @@ export default defineAnimation(paths, {
   states: {
     rest: {},
     active: {
-      door: shift({ x: 3, duration: 350 }),
+      arrow: shift({ x: 4, duration: 300, ease: "snap" }),
+      door: follow("arrow", { lag: 80, gain: 0.25 }),
     },
   },
 });

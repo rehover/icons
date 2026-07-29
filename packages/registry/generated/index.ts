@@ -5,6 +5,7 @@ import Bell from "../src/icons/Bell/index.js";
 import Download from "../src/icons/Download/index.js";
 import Folder from "../src/icons/Folder/index.js";
 import FullScreen from "../src/icons/FullScreen/index.js";
+import FullScreenExit from "../src/icons/FullScreenExit/index.js";
 import Heart from "../src/icons/Heart/index.js";
 import Logout from "../src/icons/Logout/index.js";
 import Upload from "../src/icons/Upload/index.js";
@@ -15,6 +16,7 @@ export const icons = {
   "download": Download,
   "folder": Folder,
   "full-screen": FullScreen,
+  "full-screen-exit": FullScreenExit,
   "heart": Heart,
   "logout": Logout,
   "upload": Upload,
@@ -22,4 +24,4 @@ export const icons = {
 
 export type IconSlug = keyof typeof icons;
 
-export { Bell, Download, Folder, FullScreen, Heart, Logout, Upload };
+export { Bell, Download, Folder, FullScreen, FullScreenExit, Heart, Logout, Upload };

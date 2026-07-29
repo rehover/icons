@@ -1,4 +1,4 @@
-// @rehover logout v0.1.0 5e37aec8cb98750e58788b7e790555e175f7b0a9903bb2dbaf179fcf8343cd2e
+// @rehover logout v0.1.0 68b6de596e8a118e01816846b8640f55da8983699f43e254049e1206d45ccc33
 "use client";
 
 /**
@@ -15,15 +15,15 @@ import {
   createIcon,
   defineAnimation,
   definePaths,
+  follow,
   path,
   shift,
 } from "@/components/rehover/runtime";
 
 const paths = definePaths({
-  door: path("M6 4H14V20H6M10 12H20M17 9L20 12L17 15"),
+  door: path("M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"),
+  arrow: path("M16 17l5-5-5-5M21 12H9"),
 });
-
-// animation.spec.ts
 
 const animation = defineAnimation(paths, {
   trigger: "hover",
@@ -31,7 +31,8 @@ const animation = defineAnimation(paths, {
   states: {
     rest: {},
     active: {
-      door: shift({ x: 3, duration: 350 }),
+      arrow: shift({ x: 4, duration: 300, ease: "snap" }),
+      door: follow("arrow", { lag: 80, gain: 0.25 }),
     },
   },
 });
