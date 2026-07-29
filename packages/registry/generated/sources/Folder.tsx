@@ -1,4 +1,4 @@
-// @rehover folder v0.1.0 dd1f0a47a316fa7d9310b09af3211286fdc50318e1d56fdf3b6cd6efae297e2f
+// @rehover folder v0.1.0 9349f1720432451e0e2e7a949b1065ffc056128e35a8214201ddba40fa53a4c3
 "use client";
 
 /**
@@ -12,58 +12,30 @@
  */
 
 import {
+  at,
   createIcon,
   defineAnimation,
   definePaths,
   path,
+  pulse,
   shift,
-  swing,
 } from "@/components/rehover/runtime";
 
-/**
- * Folder's anatomy.
- *
- * A back panel with the tab, and a front flap drawn over it. Declaration order
- * is paint order, so `flap` sits on top — which is what makes lifting it reveal
- * the back rather than punch a hole in the icon.
- *
- * The flap's hinge is its own bottom-left corner, so this one needs no absolute
- * pivot: a named `bottomLeft` origin lands exactly on the hinge and keeps doing
- * so if the shape is ever redrawn.
- */
 const paths = definePaths({
-  back: path("M3 10V5.5A1.5 1.5 0 0 1 4.5 4h4.2l2.3 3h8.5A1.5 1.5 0 0 1 21 8.5V10z"),
-  flap: path("M3 10h18v8.5A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z"),
+  back: path("M2 10V5a2 2 0 0 1 2-2h4.5l2 3h9.5a2 2 0 0 1 2 2v2"),
+  paper: path("M7 16V9a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v7"),
+  front: path("M22 10v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8z"),
 });
 
-/**
- * How Folder moves.
- *
- * The flap lifts on its hinge and stays open, then the back panel settles up
- * behind it.
- *
- * `hold: true` is the point of this icon. A folder that opens and immediately
- * snaps shut while the pointer is still on it is not a folder opening — it is a
- * twitch. Holding a position for the duration of a state is something a flat
- * list of animation steps cannot express, and it is why the runtime models
- * states rather than sequences.
- *
- * Holding also selects a spring by default, which is the right physics here:
- * the flap arrives, overshoots slightly, and settles, instead of stopping dead
- * at its target angle.
- *
- * The back panel's small delayed lift is secondary motion. Nobody consciously
- * notices it; without it the flap looks like it is moving in front of a
- * photograph.
- */
 const animation = defineAnimation(paths, {
   trigger: "hover",
   reducedMotion: "static",
   states: {
     rest: {},
     active: {
-      flap: swing({ angle: -11, origin: "bottomLeft", hold: true, ease: "bounce" }),
-      back: shift({ y: -0.6, delay: 70, ease: "settle" }),
+      back: pulse({ scale: [1, 0.95, 1], origin: at(12, 20), duration: 400 }),
+      front: pulse({ scale: [1, 0.95, 1], origin: at(12, 20), duration: 400 }),
+      paper: shift({ y: [0, 1.5, -4.5, -4], duration: 500 }),
     },
   },
 });

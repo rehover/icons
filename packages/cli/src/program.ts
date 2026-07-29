@@ -1,9 +1,11 @@
 import { Command } from "commander";
 import type { RuntimeMode } from "@rehover/schema";
 import { add } from "./commands/add.js";
+import { doctor } from "./commands/doctor.js";
 import { init } from "./commands/init.js";
 import { list } from "./commands/list.js";
 import { search } from "./commands/search.js";
+import { update } from "./commands/update.js";
 import { validate } from "./commands/validate.js";
 import { CliError } from "./ui/log.js";
 
@@ -98,6 +100,34 @@ export function buildProgram({ version }: ProgramContext): Command {
         cwd: process.cwd(),
         ...options,
       } as Parameters<typeof validate>[0]);
+
+      if (!ok) process.exitCode = 1;
+    });
+
+  program
+    .command("update")
+    .description("Bring installed icons up to what the registry ships")
+    .argument("[icons...]", "specific icons; omit for everything installed")
+    .option("--runtime", "also refresh the vendored runtime")
+    .option("--force", "replace icons you have edited")
+    .option("--dry-run", "report what would change without writing")
+    .option(...registryOption)
+    .action(async (icons: string[], options: Record<string, unknown>) => {
+      await update(icons, {
+        cwd: process.cwd(),
+        ...options,
+      } as Parameters<typeof update>[1]);
+    });
+
+  program
+    .command("doctor")
+    .description("Report the state of this project's Rehover setup")
+    .option(...registryOption)
+    .action(async (options: Record<string, unknown>) => {
+      const ok = await doctor({
+        cwd: process.cwd(),
+        ...options,
+      } as Parameters<typeof doctor>[0]);
 
       if (!ok) process.exitCode = 1;
     });

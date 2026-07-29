@@ -1,0 +1,287 @@
+{
+  "metadata": {
+    "name": "FullScreen",
+    "slug": "full-screen",
+    "category": "general",
+    "style": "outline",
+    "description": "Corners expand outward to indicate maximizing the view",
+    "tags": [
+      "maximize",
+      "expand",
+      "enlarge",
+      "display",
+      "view",
+      "zoom"
+    ],
+    "aliases": [
+      "maximize",
+      "expand"
+    ],
+    "searchTerms": [
+      "display",
+      "enlarge",
+      "expand",
+      "full-screen",
+      "fullscreen",
+      "general",
+      "maximize",
+      "view",
+      "zoom"
+    ],
+    "motionLevel": "subtle",
+    "featured": false,
+    "createdAt": "2026-07-28",
+    "updatedAt": "2026-07-28"
+  },
+  "paths": {
+    "topLeft": {
+      "shape": {
+        "kind": "path",
+        "d": "M8 3H3v5"
+      },
+      "filled": false,
+      "order": 0
+    },
+    "topRight": {
+      "shape": {
+        "kind": "path",
+        "d": "M16 3h5v5"
+      },
+      "filled": false,
+      "order": 1
+    },
+    "bottomRight": {
+      "shape": {
+        "kind": "path",
+        "d": "M16 21h5v-5"
+      },
+      "filled": false,
+      "order": 2
+    },
+    "bottomLeft": {
+      "shape": {
+        "kind": "path",
+        "d": "M8 21H3v-5"
+      },
+      "filled": false,
+      "order": 3
+    }
+  },
+  "animation": {
+    "version": 1,
+    "trigger": "hover",
+    "initialState": "rest",
+    "reducedMotion": "static",
+    "states": [
+      "rest",
+      "active"
+    ],
+    "parts": {
+      "topLeft": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "x": 0,
+              "y": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "x": -2,
+              "y": -2
+            },
+            "transition": {
+              "duration": 500,
+              "delay": 0,
+              "ease": {
+                "type": "spring",
+                "stiffness": 180,
+                "damping": 14,
+                "mass": 1.2
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "topRight": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "x": 0,
+              "y": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "x": 2,
+              "y": -2
+            },
+            "transition": {
+              "duration": 500,
+              "delay": 0,
+              "ease": {
+                "type": "spring",
+                "stiffness": 180,
+                "damping": 14,
+                "mass": 1.2
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "bottomRight": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "x": 0,
+              "y": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "x": 2,
+              "y": 2
+            },
+            "transition": {
+              "duration": 500,
+              "delay": 0,
+              "ease": {
+                "type": "spring",
+                "stiffness": 180,
+                "damping": 14,
+                "mass": 1.2
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "bottomLeft": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "x": 0,
+              "y": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "x": -2,
+              "y": 2
+            },
+            "transition": {
+              "duration": 500,
+              "delay": 0,
+              "ease": {
+                "type": "spring",
+                "stiffness": 180,
+                "damping": 14,
+                "mass": 1.2
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "FullScreen.tsx",
+      "content": "// @rehover full-screen v0.1.0 4b9df005ddb96a28fc3de4d69cfdc313d638dd43106f9275a03fa6f55f567b8d\n\"use client\";\n\n/**\n * FullScreen — Corners expand outward to indicate maximizing the view\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  createIcon,\n  defineAnimation,\n  definePaths,\n  path,\n  shift,\n} from \"@/components/rehover/runtime\";\n\nconst paths = definePaths({\n  topLeft: path(\"M8 3H3v5\"),\n  topRight: path(\"M16 3h5v5\"),\n  bottomRight: path(\"M16 21h5v-5\"),\n  bottomLeft: path(\"M8 21H3v-5\"),\n});\n\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      topLeft: shift({ x: -2, y: -2, ease: \"swingy\" }),\n      topRight: shift({ x: 2, y: -2, ease: \"swingy\" }),\n      bottomRight: shift({ x: 2, y: 2, ease: \"swingy\" }),\n      bottomLeft: shift({ x: -2, y: 2, ease: \"swingy\" }),\n    },\n  },\n});\n\nexport const FullScreen = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"FullScreen\",\n});\n\nexport default FullScreen;\n",
+      "hash": "4b9df005ddb96a28fc3de4d69cfdc313d638dd43106f9275a03fa6f55f567b8d",
+      "target": "icons"
+    }
+  ],
+  "runtimeImport": "@/components/rehover/runtime",
+  "dependencies": [
+    "motion"
+  ],
+  "runtimeVersion": "0.1.0"
+}

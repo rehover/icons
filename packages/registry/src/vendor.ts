@@ -32,6 +32,28 @@ const ALLOWED_BARE_IMPORTS = new Set(["react", "react/jsx-runtime", "motion/reac
 
 const IMPORT_SOURCE_PATTERN = /(?:from|import)\s*["']([^"']+)["']/g;
 
+/** Relative specifiers carrying an explicit `.js` extension. */
+const RELATIVE_JS_IMPORT = /(from\s*|import\s*)(["'])(\.[^"']*)\.js\2/g;
+
+/**
+ * Drop `.js` from relative imports.
+ *
+ * The runtime's own sources use ESM-style specifiers — `./compiler.js` pointing
+ * at `compiler.ts` — which is correct here because tsup resolves them.
+ *
+ * A user's bundler does not. Turbopack, Vite, and webpack all look for a file
+ * literally named `compiler.js`, find nothing, and fail the build. TypeScript
+ * is the outlier: with bundler resolution it silently maps `.js` to `.ts`,
+ * which is why a `tsc --noEmit` over a vendored runtime passes while the app it
+ * lives in refuses to build. Extensionless is what every bundler and TypeScript
+ * agree on.
+ */
+function toBundlerSpecifiers(source: string): string {
+  return source.replace(RELATIVE_JS_IMPORT, (_match, keyword: string, quote: string, target: string) => {
+    return `${keyword}${quote}${target}${quote}`;
+  });
+}
+
 /** Walk a directory tree, returning paths relative to its root. */
 async function walk(root: string, prefix = ""): Promise<string[]> {
   const entries = await readdir(path.join(root, prefix), { withFileTypes: true });
@@ -106,9 +128,8 @@ export async function collectRuntimeFiles(): Promise<RegistryFile[]> {
        * BOM" reintroduces this upstream, so it is defended against here rather
        * than assumed away.
        */
-      const normalised = (body.startsWith(BOM) ? body.slice(BOM.length) : body).replace(
-        /\r\n/g,
-        "\n",
+      const normalised = toBundlerSpecifiers(
+        (body.startsWith(BOM) ? body.slice(BOM.length) : body).replace(/\r\n/g, "\n"),
       );
       const hash = createHash("sha256").update(normalised).digest("hex");
 

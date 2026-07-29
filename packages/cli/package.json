@@ -2,19 +2,41 @@
   "name": "@rehover/icons",
   "version": "0.1.0",
   "description": "Copy beautiful animated icons into your React project. You own the source.",
+  "keywords": [
+    "icons",
+    "animated-icons",
+    "react",
+    "motion",
+    "framer-motion",
+    "svg",
+    "cli",
+    "nextjs",
+    "tailwind"
+  ],
   "license": "MIT",
+  "author": "Rehover contributors",
+  "homepage": "https://rehover.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rehover/icons.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/rehover/icons/issues",
   "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "bin": {
     "rehover": "./dist/bin.js"
   },
-  "files": ["dist", "registry"],
+  "files": ["dist", "registry", "README.md", "LICENSE"],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "prebuild": "node scripts/bundle-registry.mjs",
     "build": "tsup",
-    "dev": "tsup --watch",
+    "dev": "node scripts/bundle-registry.mjs && tsup --watch",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

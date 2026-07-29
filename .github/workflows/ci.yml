@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Turbo's own telemetry adds nothing here and delays every job's start.
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  verify:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Matches the `engines` field on every published package.
+          node-version: 20.9
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+      # The registry under packages/registry/generated is committed, and the
+      # CLI ships a copy of it. If it can drift from the icon sources it
+      # describes, then everything downstream — the website, the CLI, the
+      # published package — is describing icons that no longer exist.
+      #
+      # Regenerating and diffing is the only check that actually holds that
+      # line. It is deliberately a hard failure rather than a warning.
+      - name: Registry is in sync with icon sources
+        run: |
+          pnpm generate
+          if ! git diff --exit-code --stat -- packages/registry/generated; then
+            echo "::error::packages/registry/generated is out of date. Run 'pnpm generate' and commit the result."
+            exit 1
+          fi
+
+      # Emitted icons are typechecked against the real runtime as part of the
+      # registry package, so a flattening bug fails here rather than in
+      # somebody else's project.
+      - name: Icons validate
+        run: pnpm validate-icons
+
+  e2e:
+    name: Website end-to-end
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.9
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm --filter @rehover/website exec playwright install --with-deps chromium
+
+      - run: pnpm --filter @rehover/website run test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/website/playwright-report
+          retention-days: 7
+
+  release:
+    name: Release
+    needs: [verify, e2e]
+    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      # Required for npm provenance, which ties a published tarball to the
+      # workflow run that produced it.
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.9
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      # The CLI bundles the generated registry at build time, so this has to
+      # run before anything is packed.
+      - run: pnpm build
+
+      - name: Create release PR or publish
+        uses: changesets/action@v1
+        with:
+          version: pnpm changeset version
+          publish: pnpm changeset publish
+          commit: "chore: version packages"
+          title: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true

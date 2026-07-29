@@ -1,0 +1,13 @@
+{
+  "$schema": "https://rehover.dev/schema/rehover.json",
+  "runtimeMode": "vendor",
+  "iconsDir": "components/rehover/icons",
+  "runtimeDir": "components/rehover/runtime",
+  "runtimeImport": "@/components/rehover/runtime",
+  "runtimeVersion": "0.1.0",
+  "icons": [
+    "bell",
+    "folder",
+    "heart"
+  ]
+}

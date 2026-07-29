@@ -86,7 +86,20 @@ export async function writeManagedFile(
   }
 
   const incoming = parseProvenance(content);
-  if (incoming !== null && incoming.hash === previous.hash) {
+
+  // Both the hash *and* the version have to match to call this unchanged.
+  //
+  // Comparing hashes alone looks sufficient — identical content, why rewrite? —
+  // but it strands a file whose body happens not to have changed between two
+  // registry versions. `doctor` reads the version from the header and reports an
+  // update available; `update` compares hashes, decides there is nothing to do,
+  // and the pending update never clears. The header is a claim about which
+  // release a file came from, so it has to be kept true.
+  if (
+    incoming !== null &&
+    incoming.hash === previous.hash &&
+    incoming.version === previous.version
+  ) {
     return { outcome: "unchanged", file };
   }
 

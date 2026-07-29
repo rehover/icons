@@ -1,6 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { stripBom } from "../fs/json.js";
+import { parseJsonc } from "../fs/jsonc.js";
 
 /**
  * Working out what kind of project this is.
@@ -35,7 +36,14 @@ async function exists(target: string): Promise<boolean> {
   }
 }
 
-/** Detect the package manager from its lockfile, defaulting to npm. */
+/**
+ * Detect the package manager from its lockfile, defaulting to npm.
+ *
+ * Walks upward, because in a monorepo the lockfile sits at the workspace root
+ * while the project being installed into is a package several levels down.
+ * Checking only the immediate directory reports npm for every pnpm workspace,
+ * and then tells the user to run a command that would corrupt their install.
+ */
 export async function detectPackageManager(root: string): Promise<PackageManager> {
   const lockfiles: [string, PackageManager][] = [
     ["pnpm-lock.yaml", "pnpm"],
@@ -44,11 +52,17 @@ export async function detectPackageManager(root: string): Promise<PackageManager
     ["package-lock.json", "npm"],
   ];
 
-  for (const [file, manager] of lockfiles) {
-    if (await exists(path.join(root, file))) return manager;
-  }
+  let current = path.resolve(root);
 
-  return "npm";
+  for (;;) {
+    for (const [file, manager] of lockfiles) {
+      if (await exists(path.join(current, file))) return manager;
+    }
+
+    const parent = path.dirname(current);
+    if (parent === current) return "npm";
+    current = parent;
+  }
 }
 
 /**
@@ -68,20 +82,11 @@ async function detectAlias(root: string, sourceDir: string): Promise<string | nu
       continue;
     }
 
-    // Strip a BOM, comments, and trailing commas — all of which appear in real
-    // tsconfig files and none of which `JSON.parse` accepts.
-    const cleaned = stripBom(raw)
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/(^|[^:])\/\/.*$/gm, "$1")
-      .replace(/,(\s*[}\]])/g, "$1");
+    const parsed = parseJsonc<{ compilerOptions?: { paths?: Record<string, string[]> } }>(
+      stripBom(raw),
+    );
 
-    let parsed: { compilerOptions?: { paths?: Record<string, string[]> } };
-
-    try {
-      parsed = JSON.parse(cleaned) as typeof parsed;
-    } catch {
-      continue;
-    }
+    if (parsed === null) continue;
 
     const paths = parsed.compilerOptions?.paths;
     if (paths === undefined) continue;
@@ -91,8 +96,23 @@ async function detectAlias(root: string, sourceDir: string): Promise<string | nu
     for (const [pattern, targets] of Object.entries(paths)) {
       if (!pattern.endsWith("/*")) continue;
 
-      const target = targets[0]?.replace(/^\.\//, "").replace(/\/\*$/, "") ?? "";
-      const normalised = target === "" || target === "." ? "" : target;
+      const target = targets[0];
+      if (target === undefined) continue;
+
+      /*
+       * Strip the leading `./` and the trailing `*`, then compare directories.
+       *
+       * The trailing wildcard has to be removed before the slash, not after it.
+       * A project without a `src` directory maps its alias to `"./*"`, and
+       * stripping a slash-plus-wildcard leaves a bare wildcard rather than the
+       * empty string that would match the root. The mismatch is invisible —
+       * detection just returns null and the project falls back to relative
+       * imports, which still work, so nothing breaks loudly enough to notice.
+       */
+      const normalised = target
+        .replace(/^\.\//, "")
+        .replace(/\*$/, "")
+        .replace(/\/$/, "");
 
       if (normalised === relativeSource) return pattern.slice(0, -1);
     }

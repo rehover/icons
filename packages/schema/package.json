@@ -2,8 +2,20 @@
   "name": "@rehover/schema",
   "version": "0.1.0",
   "description": "Types and Zod schemas for the Rehover animation IR, icon paths, and metadata.",
+  "keywords": ["rehover", "icons", "schema", "zod", "types"],
   "license": "MIT",
+  "author": "Rehover contributors",
+  "homepage": "https://rehover.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rehover/icons.git",
+    "directory": "packages/schema"
+  },
+  "bugs": "https://github.com/rehover/icons/issues",
   "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -14,7 +26,7 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": ["dist", "README.md", "LICENSE"],
   "publishConfig": {
     "access": "public"
   },

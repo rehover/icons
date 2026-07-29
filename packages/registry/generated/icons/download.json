@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "name": "Download",
+    "slug": "download",
+    "category": "general",
+    "style": "outline",
+    "description": "Arrow pointing downward into a horizontal tray",
+    "tags": [
+      "download",
+      "save",
+      "export",
+      "arrow",
+      "file"
+    ],
+    "aliases": [
+      "save",
+      "export"
+    ],
+    "searchTerms": [
+      "arrow",
+      "download",
+      "export",
+      "file",
+      "general",
+      "save"
+    ],
+    "motionLevel": "subtle",
+    "featured": false,
+    "createdAt": "2026-07-28",
+    "updatedAt": "2026-07-28"
+  },
+  "paths": {
+    "arrow": {
+      "shape": {
+        "kind": "path",
+        "d": "M12 4v11 M8.5 11.5 12 15l3.5-3.5"
+      },
+      "filled": false,
+      "order": 0
+    },
+    "tray": {
+      "shape": {
+        "kind": "path",
+        "d": "M5 18h14"
+      },
+      "filled": false,
+      "order": 1
+    }
+  },
+  "animation": {
+    "version": 1,
+    "trigger": "hover",
+    "initialState": "rest",
+    "reducedMotion": "static",
+    "states": [
+      "rest",
+      "active"
+    ],
+    "parts": {
+      "arrow": {
+        "origin": {
+          "space": "canvas",
+          "x": 12,
+          "y": 18
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "rotate": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "rotate": [
+                0,
+                8,
+                -4.8,
+                2.88,
+                -1.728,
+                0
+              ]
+            },
+            "transition": {
+              "duration": 600,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "tray": {
+        "origin": {
+          "space": "canvas",
+          "x": 12,
+          "y": 18
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "rotate": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "rotate": [
+                0,
+                2.8,
+                -1.68,
+                1.008,
+                -0.6048,
+                0
+              ]
+            },
+            "transition": {
+              "duration": 600,
+              "delay": 70,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Download.tsx",
+      "content": "// @rehover download v0.1.0 c98056d5701a0bcc2820c1cfe1c7a91aa7b149379ba1241fd9ddc58a14dc4372\n\"use client\";\n\n/**\n * Download — Arrow pointing downward into a horizontal tray\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  at,\n  createIcon,\n  defineAnimation,\n  definePaths,\n  follow,\n  path,\n  swing,\n} from \"@/components/rehover/runtime\";\n\nconst paths = definePaths({\n  arrow: path(\"M12 4v11 M8.5 11.5 12 15l3.5-3.5\"),\n  tray: path(\"M5 18h14\"),\n});\n\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      arrow: swing({\n        angle: 8,\n        origin: at(12, 18),\n        cycles: 2,\n        duration: 600,\n      }),\n      tray: follow(\"arrow\", {\n        lag: 70,\n        gain: 0.35,\n      }),\n    },\n  },\n});\n\nexport const Download = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"Download\",\n});\n\nexport default Download;\n",
+      "hash": "c98056d5701a0bcc2820c1cfe1c7a91aa7b149379ba1241fd9ddc58a14dc4372",
+      "target": "icons"
+    }
+  ],
+  "runtimeImport": "@/components/rehover/runtime",
+  "dependencies": [
+    "motion"
+  ],
+  "runtimeVersion": "0.1.0"
+}

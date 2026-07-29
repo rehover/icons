@@ -94,6 +94,24 @@ describe("init", () => {
     expect((await readConfig(projectDir))?.runtimeImport).toBe("../runtime");
   });
 
+  it("detects a root-level alias in a project without src/", async () => {
+    await rm(path.join(projectDir, "src"), { recursive: true });
+    await writeFile(
+      path.join(projectDir, "tsconfig.json"),
+      JSON.stringify({ compilerOptions: { paths: { "@/*": ["./*"] } } }),
+      "utf8",
+    );
+
+    await setup();
+
+    // `"./*"` leaves a bare `*` if the trailing wildcard is stripped after the
+    // slash rather than before it. The failure is silent — detection returns
+    // null and the project quietly falls back to relative imports.
+    expect((await readConfig(projectDir))?.runtimeImport).toBe(
+      "@/components/rehover/runtime",
+    );
+  });
+
   it("does not pin a registry URL, so installs use the bundled copy", async () => {
     await setup();
 

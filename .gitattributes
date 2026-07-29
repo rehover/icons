@@ -1,0 +1,23 @@
+# Normalise line endings across platforms.
+#
+# This is not cosmetic here. The generated registry is committed, and CI
+# verifies it by re-running `pnpm generate` and failing on any diff. Without
+# this, a Windows checkout converts the generator's LF output to CRLF, the
+# regenerated files differ from the checked-out ones, and the drift check fails
+# for everyone on Windows while passing on Linux.
+* text=auto eol=lf
+
+# Generated artifacts are written with LF by the generator and must stay that
+# way regardless of anyone's core.autocrlf setting.
+packages/registry/generated/** text eol=lf
+
+# Emitted icon sources carry a provenance hash over their exact bytes.
+*.tsx text eol=lf
+*.ts text eol=lf
+
+# Binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary

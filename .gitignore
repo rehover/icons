@@ -12,6 +12,10 @@ out/
 
 # testing
 coverage/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
 
 # misc
 .DS_Store

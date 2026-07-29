@@ -34,6 +34,34 @@
       "featured": true
     },
     {
+      "name": "Download",
+      "slug": "download",
+      "category": "general",
+      "style": "outline",
+      "description": "Arrow pointing downward into a horizontal tray",
+      "tags": [
+        "download",
+        "save",
+        "export",
+        "arrow",
+        "file"
+      ],
+      "aliases": [
+        "save",
+        "export"
+      ],
+      "searchTerms": [
+        "arrow",
+        "download",
+        "export",
+        "file",
+        "general",
+        "save"
+      ],
+      "motionLevel": "subtle",
+      "featured": false
+    },
+    {
       "name": "Folder",
       "slug": "folder",
       "category": "files",
@@ -60,6 +88,38 @@
       ],
       "motionLevel": "subtle",
       "featured": true
+    },
+    {
+      "name": "FullScreen",
+      "slug": "full-screen",
+      "category": "general",
+      "style": "outline",
+      "description": "Corners expand outward to indicate maximizing the view",
+      "tags": [
+        "maximize",
+        "expand",
+        "enlarge",
+        "display",
+        "view",
+        "zoom"
+      ],
+      "aliases": [
+        "maximize",
+        "expand"
+      ],
+      "searchTerms": [
+        "display",
+        "enlarge",
+        "expand",
+        "full-screen",
+        "fullscreen",
+        "general",
+        "maximize",
+        "view",
+        "zoom"
+      ],
+      "motionLevel": "subtle",
+      "featured": false
     },
     {
       "name": "Heart",
@@ -91,6 +151,66 @@
       ],
       "motionLevel": "expressive",
       "featured": true
+    },
+    {
+      "name": "Logout",
+      "slug": "logout",
+      "category": "general",
+      "style": "outline",
+      "description": "A door with an arrow pointing outward to indicate signing out",
+      "tags": [
+        "logout",
+        "sign out",
+        "exit",
+        "door",
+        "arrow",
+        "account"
+      ],
+      "aliases": [
+        "sign-out",
+        "log-out",
+        "exit"
+      ],
+      "searchTerms": [
+        "account",
+        "arrow",
+        "door",
+        "exit",
+        "general",
+        "log-out",
+        "logout",
+        "sign out",
+        "sign-out"
+      ],
+      "motionLevel": "subtle",
+      "featured": false
+    },
+    {
+      "name": "Upload",
+      "slug": "upload",
+      "category": "general",
+      "style": "outline",
+      "description": "Arrow pointing upward out of a horizontal tray",
+      "tags": [
+        "upload",
+        "send",
+        "export",
+        "arrow",
+        "file"
+      ],
+      "aliases": [
+        "send"
+      ],
+      "searchTerms": [
+        "arrow",
+        "export",
+        "file",
+        "general",
+        "send",
+        "upload"
+      ],
+      "motionLevel": "subtle",
+      "featured": false
     }
   ]
 }

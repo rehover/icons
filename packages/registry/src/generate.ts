@@ -140,32 +140,42 @@ export interface GenerateResult {
   readonly files: readonly string[];
 }
 
-/** Regenerate every artifact from the authored sources. */
-export async function generate(icons: readonly LoadedIcon[]): Promise<GenerateResult> {
-  // Wiped rather than merged: a stale document for a deleted icon would keep
-  // being served by the CLI long after its source was removed.
-  await rm(GENERATED_DIR, { recursive: true, force: true });
-  await mkdir(GENERATED_ICONS_DIR, { recursive: true });
-  await mkdir(GENERATED_SOURCES_DIR, { recursive: true });
+/** One file's full contents, held in memory until the whole set is ready. */
+interface Artifact {
+  readonly file: string;
+  readonly content: string;
+}
 
-  const written: string[] = [];
-
+/**
+ * Build every artifact without touching the filesystem.
+ *
+ * Separated from writing so that anything capable of throwing — compiling a
+ * spec, flattening a source, a schema parse, reading the runtime tree — happens
+ * while the previous output is still intact.
+ */
+export async function build(icons: readonly LoadedIcon[]): Promise<{
+  artifacts: Artifact[];
+  runtimeFileCount: number;
+}> {
   const built = await Promise.all(icons.map(buildRegistryIcon));
+  const artifacts: Artifact[] = [];
 
   for (const { document, source } of built) {
     const { slug, name } = document.metadata;
 
-    const documentFile = path.join(GENERATED_ICONS_DIR, `${slug}.json`);
-    await writeFile(documentFile, stableJson(document), "utf8");
-    written.push(documentFile);
+    artifacts.push({
+      file: path.join(GENERATED_ICONS_DIR, `${slug}.json`),
+      content: stableJson(document),
+    });
 
     // The flattened source is written to disk as well as embedded in the
     // document, so this package's own `tsc --noEmit` compiles it against the
     // real runtime. A flattening bug becomes a build failure here rather than
     // a broken paste in someone else's project.
-    const sourceFile = path.join(GENERATED_SOURCES_DIR, `${name}.tsx`);
-    await writeFile(sourceFile, source, "utf8");
-    written.push(sourceFile);
+    artifacts.push({
+      file: path.join(GENERATED_SOURCES_DIR, `${name}.tsx`),
+      content: source,
+    });
   }
 
   const index: RegistryIndex = registryIndexSchema.parse({
@@ -186,24 +196,54 @@ export async function generate(icons: readonly LoadedIcon[]): Promise<GenerateRe
     })),
   } satisfies RegistryIndex);
 
-  await writeFile(REGISTRY_INDEX_FILE, stableJson(index), "utf8");
-  written.push(REGISTRY_INDEX_FILE);
+  artifacts.push({ file: REGISTRY_INDEX_FILE, content: stableJson(index) });
 
-  const barrelFile = path.join(GENERATED_DIR, "index.ts");
-  await writeFile(barrelFile, buildBarrel(icons), "utf8");
-  written.push(barrelFile);
+  artifacts.push({
+    file: path.join(GENERATED_DIR, "index.ts"),
+    content: buildBarrel(icons),
+  });
 
   // The vendorable runtime. Regenerated alongside the icons so the runtime a
   // user installs is always the one the icons in the same registry build were
   // compiled against.
   const runtimeFiles = await collectRuntimeFiles();
 
-  await writeFile(
-    GENERATED_RUNTIME_FILE,
-    stableJson({ version: RUNTIME_VERSION, files: runtimeFiles }),
-    "utf8",
-  );
-  written.push(GENERATED_RUNTIME_FILE);
+  artifacts.push({
+    file: GENERATED_RUNTIME_FILE,
+    content: stableJson({ version: RUNTIME_VERSION, files: runtimeFiles }),
+  });
 
-  return { iconCount: icons.length, runtimeFileCount: runtimeFiles.length, files: written };
+  return { artifacts, runtimeFileCount: runtimeFiles.length };
+}
+
+/**
+ * Regenerate every artifact from the authored sources.
+ *
+ * Everything is built in memory before anything is deleted. The obvious
+ * arrangement — wipe the directory, then fill it — means any failure in between
+ * destroys the committed registry and rebuilds nothing. That failure is not
+ * hypothetical: an icon with a type error took `generated/` with it, and the
+ * damage surfaced as `unknown` types in an unrelated test file, which points
+ * nowhere near the actual cause.
+ *
+ * A failed generate is now a no-op.
+ */
+export async function generate(icons: readonly LoadedIcon[]): Promise<GenerateResult> {
+  const { artifacts, runtimeFileCount } = await build(icons);
+
+  // Wiped rather than merged: a stale document for a deleted icon would keep
+  // being served by the CLI long after its source was removed.
+  await rm(GENERATED_DIR, { recursive: true, force: true });
+  await mkdir(GENERATED_ICONS_DIR, { recursive: true });
+  await mkdir(GENERATED_SOURCES_DIR, { recursive: true });
+
+  for (const { file, content } of artifacts) {
+    await writeFile(file, content, "utf8");
+  }
+
+  return {
+    iconCount: icons.length,
+    runtimeFileCount,
+    files: artifacts.map((artifact) => artifact.file),
+  };
 }

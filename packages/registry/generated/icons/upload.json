@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "name": "Upload",
+    "slug": "upload",
+    "category": "general",
+    "style": "outline",
+    "description": "Arrow pointing upward out of a horizontal tray",
+    "tags": [
+      "upload",
+      "send",
+      "export",
+      "arrow",
+      "file"
+    ],
+    "aliases": [
+      "send"
+    ],
+    "searchTerms": [
+      "arrow",
+      "export",
+      "file",
+      "general",
+      "send",
+      "upload"
+    ],
+    "motionLevel": "subtle",
+    "featured": false,
+    "createdAt": "2026-07-28",
+    "updatedAt": "2026-07-28"
+  },
+  "paths": {
+    "arrow": {
+      "shape": {
+        "kind": "path",
+        "d": "M17 8L12 3L7 8M12 3v12"
+      },
+      "filled": false,
+      "order": 0
+    },
+    "tray": {
+      "shape": {
+        "kind": "path",
+        "d": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+      },
+      "filled": false,
+      "order": 1
+    }
+  },
+  "animation": {
+    "version": 1,
+    "trigger": "hover",
+    "initialState": "rest",
+    "reducedMotion": "static",
+    "states": [
+      "rest",
+      "active"
+    ],
+    "parts": {
+      "arrow": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "y": 0,
+              "opacity": 1
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "y": [
+                0,
+                -8,
+                8,
+                0
+              ],
+              "opacity": [
+                1,
+                0,
+                0,
+                1
+              ]
+            },
+            "transition": {
+              "duration": 600,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "tray": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "y": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "y": [
+                0,
+                2,
+                0
+              ]
+            },
+            "transition": {
+              "duration": 600,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Upload.tsx",
+      "content": "// @rehover upload v0.1.0 fe303830a0bcdfa4556e27b8447738f1e9918b65ef12e82837783c044478f19a\n\"use client\";\n\n/**\n * Upload — Arrow pointing upward out of a horizontal tray\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  createIcon,\n  defineAnimation,\n  definePaths,\n  keyframes,\n  path,\n} from \"@/components/rehover/runtime\";\n\nconst paths = definePaths({\n  arrow: path(\"M17 8L12 3L7 8M12 3v12\"),\n  tray: path(\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"),\n});\n\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      arrow: keyframes(\n        {\n          y: [0, -8, 8, 0],\n          opacity: [1, 0, 0, 1],\n        },\n        { duration: 600 },\n      ),\n      tray: keyframes(\n        {\n          y: [0, 2, 0],\n        },\n        { duration: 600 },\n      ),\n    },\n  },\n});\n\nexport const Upload = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"Upload\",\n});\n\nexport default Upload;\n",
+      "hash": "fe303830a0bcdfa4556e27b8447738f1e9918b65ef12e82837783c044478f19a",
+      "target": "icons"
+    }
+  ],
+  "runtimeImport": "@/components/rehover/runtime",
+  "dependencies": [
+    "motion"
+  ],
+  "runtimeVersion": "0.1.0"
+}

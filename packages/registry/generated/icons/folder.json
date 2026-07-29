@@ -33,18 +33,26 @@
     "back": {
       "shape": {
         "kind": "path",
-        "d": "M3 10V5.5A1.5 1.5 0 0 1 4.5 4h4.2l2.3 3h8.5A1.5 1.5 0 0 1 21 8.5V10z"
+        "d": "M2 10V5a2 2 0 0 1 2-2h4.5l2 3h9.5a2 2 0 0 1 2 2v2"
       },
       "filled": false,
       "order": 0
     },
-    "flap": {
+    "paper": {
       "shape": {
         "kind": "path",
-        "d": "M3 10h18v8.5A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z"
+        "d": "M7 16V9a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v7"
       },
       "filled": false,
       "order": 1
+    },
+    "front": {
+      "shape": {
+        "kind": "path",
+        "d": "M22 10v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8z"
+      },
+      "filled": false,
+      "order": 2
     }
   },
   "animation": {
@@ -57,16 +65,16 @@
       "active"
     ],
     "parts": {
-      "flap": {
+      "back": {
         "origin": {
-          "space": "bbox",
-          "x": 0,
-          "y": 1
+          "space": "canvas",
+          "x": 12,
+          "y": 20
         },
         "states": {
           "rest": {
             "keyframes": {
-              "rotate": 0
+              "scale": 1
             },
             "transition": {
               "duration": 260,
@@ -86,16 +94,23 @@
           },
           "active": {
             "keyframes": {
-              "rotate": -11
+              "scale": [
+                1,
+                0.95,
+                1
+              ]
             },
             "transition": {
-              "duration": 500,
+              "duration": 400,
               "delay": 0,
               "ease": {
-                "type": "spring",
-                "stiffness": 260,
-                "damping": 12,
-                "mass": 1
+                "type": "cubicBezier",
+                "points": [
+                  0.22,
+                  1,
+                  0.36,
+                  1
+                ]
               },
               "repeat": 0,
               "repeatType": "loop"
@@ -103,7 +118,60 @@
           }
         }
       },
-      "back": {
+      "front": {
+        "origin": {
+          "space": "canvas",
+          "x": 12,
+          "y": 20
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "scale": 1
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "scale": [
+                1,
+                0.95,
+                1
+              ]
+            },
+            "transition": {
+              "duration": 400,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.22,
+                  1,
+                  0.36,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      },
+      "paper": {
         "origin": {
           "space": "bbox",
           "x": 0.5,
@@ -132,16 +200,24 @@
           },
           "active": {
             "keyframes": {
-              "y": -0.6
+              "y": [
+                0,
+                1.5,
+                -4.5,
+                -4
+              ]
             },
             "transition": {
               "duration": 500,
-              "delay": 70,
+              "delay": 0,
               "ease": {
-                "type": "spring",
-                "stiffness": 320,
-                "damping": 22,
-                "mass": 1
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
               },
               "repeat": 0,
               "repeatType": "loop"
@@ -154,8 +230,8 @@
   "files": [
     {
       "path": "Folder.tsx",
-      "content": "// @rehover folder v0.1.0 dd1f0a47a316fa7d9310b09af3211286fdc50318e1d56fdf3b6cd6efae297e2f\n\"use client\";\n\n/**\n * Folder — A folder whose flap lifts open and settles while you hover it\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  createIcon,\n  defineAnimation,\n  definePaths,\n  path,\n  shift,\n  swing,\n} from \"@/components/rehover/runtime\";\n\n/**\n * Folder's anatomy.\n *\n * A back panel with the tab, and a front flap drawn over it. Declaration order\n * is paint order, so `flap` sits on top — which is what makes lifting it reveal\n * the back rather than punch a hole in the icon.\n *\n * The flap's hinge is its own bottom-left corner, so this one needs no absolute\n * pivot: a named `bottomLeft` origin lands exactly on the hinge and keeps doing\n * so if the shape is ever redrawn.\n */\nconst paths = definePaths({\n  back: path(\"M3 10V5.5A1.5 1.5 0 0 1 4.5 4h4.2l2.3 3h8.5A1.5 1.5 0 0 1 21 8.5V10z\"),\n  flap: path(\"M3 10h18v8.5A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z\"),\n});\n\n/**\n * How Folder moves.\n *\n * The flap lifts on its hinge and stays open, then the back panel settles up\n * behind it.\n *\n * `hold: true` is the point of this icon. A folder that opens and immediately\n * snaps shut while the pointer is still on it is not a folder opening — it is a\n * twitch. Holding a position for the duration of a state is something a flat\n * list of animation steps cannot express, and it is why the runtime models\n * states rather than sequences.\n *\n * Holding also selects a spring by default, which is the right physics here:\n * the flap arrives, overshoots slightly, and settles, instead of stopping dead\n * at its target angle.\n *\n * The back panel's small delayed lift is secondary motion. Nobody consciously\n * notices it; without it the flap looks like it is moving in front of a\n * photograph.\n */\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      flap: swing({ angle: -11, origin: \"bottomLeft\", hold: true, ease: \"bounce\" }),\n      back: shift({ y: -0.6, delay: 70, ease: \"settle\" }),\n    },\n  },\n});\n\nexport const Folder = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"Folder\",\n});\n\nexport default Folder;\n",
-      "hash": "dd1f0a47a316fa7d9310b09af3211286fdc50318e1d56fdf3b6cd6efae297e2f",
+      "content": "// @rehover folder v0.1.0 9349f1720432451e0e2e7a949b1065ffc056128e35a8214201ddba40fa53a4c3\n\"use client\";\n\n/**\n * Folder — A folder whose flap lifts open and settles while you hover it\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  at,\n  createIcon,\n  defineAnimation,\n  definePaths,\n  path,\n  pulse,\n  shift,\n} from \"@/components/rehover/runtime\";\n\nconst paths = definePaths({\n  back: path(\"M2 10V5a2 2 0 0 1 2-2h4.5l2 3h9.5a2 2 0 0 1 2 2v2\"),\n  paper: path(\"M7 16V9a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v7\"),\n  front: path(\"M22 10v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8z\"),\n});\n\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      back: pulse({ scale: [1, 0.95, 1], origin: at(12, 20), duration: 400 }),\n      front: pulse({ scale: [1, 0.95, 1], origin: at(12, 20), duration: 400 }),\n      paper: shift({ y: [0, 1.5, -4.5, -4], duration: 500 }),\n    },\n  },\n});\n\nexport const Folder = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"Folder\",\n});\n\nexport default Folder;\n",
+      "hash": "9349f1720432451e0e2e7a949b1065ffc056128e35a8214201ddba40fa53a4c3",
       "target": "icons"
     }
   ],

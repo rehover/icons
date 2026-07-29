@@ -2,8 +2,20 @@
   "name": "@rehover/runtime",
   "version": "0.1.0",
   "description": "The Rehover animation runtime: an authoring DSL, a spec-to-IR compiler, and a Motion renderer.",
+  "keywords": ["icons", "animation", "react", "motion", "svg", "runtime"],
   "license": "MIT",
+  "author": "Rehover contributors",
+  "homepage": "https://rehover.dev/docs/animation",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rehover/icons.git",
+    "directory": "packages/runtime"
+  },
+  "bugs": "https://github.com/rehover/icons/issues",
   "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -22,14 +34,12 @@
       "default": "./dist/types.js"
     }
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist", "README.md", "LICENSE"],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "tsup && node scripts/prepend-use-client.mjs",
+    "build": "tsup",
     "dev": "tsup --watch",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "name": "Logout",
+    "slug": "logout",
+    "category": "general",
+    "style": "outline",
+    "description": "A door with an arrow pointing outward to indicate signing out",
+    "tags": [
+      "logout",
+      "sign out",
+      "exit",
+      "door",
+      "arrow",
+      "account"
+    ],
+    "aliases": [
+      "sign-out",
+      "log-out",
+      "exit"
+    ],
+    "searchTerms": [
+      "account",
+      "arrow",
+      "door",
+      "exit",
+      "general",
+      "log-out",
+      "logout",
+      "sign out",
+      "sign-out"
+    ],
+    "motionLevel": "subtle",
+    "featured": false,
+    "createdAt": "2026-07-28",
+    "updatedAt": "2026-07-28"
+  },
+  "paths": {
+    "door": {
+      "shape": {
+        "kind": "path",
+        "d": "M6 4H14V20H6M10 12H20M17 9L20 12L17 15"
+      },
+      "filled": false,
+      "order": 0
+    }
+  },
+  "animation": {
+    "version": 1,
+    "trigger": "hover",
+    "initialState": "rest",
+    "reducedMotion": "static",
+    "states": [
+      "rest",
+      "active"
+    ],
+    "parts": {
+      "door": {
+        "origin": {
+          "space": "bbox",
+          "x": 0.5,
+          "y": 0.5
+        },
+        "states": {
+          "rest": {
+            "keyframes": {
+              "x": 0
+            },
+            "transition": {
+              "duration": 260,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          },
+          "active": {
+            "keyframes": {
+              "x": 3
+            },
+            "transition": {
+              "duration": 350,
+              "delay": 0,
+              "ease": {
+                "type": "cubicBezier",
+                "points": [
+                  0.4,
+                  0,
+                  0.2,
+                  1
+                ]
+              },
+              "repeat": 0,
+              "repeatType": "loop"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "Logout.tsx",
+      "content": "// @rehover logout v0.1.0 5e37aec8cb98750e58788b7e790555e175f7b0a9903bb2dbaf179fcf8343cd2e\n\"use client\";\n\n/**\n * Logout — A door with an arrow pointing outward to indicate signing out\n *\n * This file is yours. Edit the paths, retune the animation, rename it —\n * nothing in Rehover depends on it staying as generated.\n *\n * Re-running `rehover update` will notice your changes and ask before\n * touching them, so edits are safe to make.\n */\n\nimport {\n  createIcon,\n  defineAnimation,\n  definePaths,\n  path,\n  shift,\n} from \"@/components/rehover/runtime\";\n\nconst paths = definePaths({\n  door: path(\"M6 4H14V20H6M10 12H20M17 9L20 12L17 15\"),\n});\n\n// animation.spec.ts\n\nconst animation = defineAnimation(paths, {\n  trigger: \"hover\",\n  reducedMotion: \"static\",\n  states: {\n    rest: {},\n    active: {\n      door: shift({ x: 3, duration: 350 }),\n    },\n  },\n});\n\nexport const Logout = createIcon({\n  paths: paths.ir,\n  animation,\n  displayName: \"Logout\",\n});\n\nexport default Logout;\n",
+      "hash": "5e37aec8cb98750e58788b7e790555e175f7b0a9903bb2dbaf179fcf8343cd2e",
+      "target": "icons"
+    }
+  ],
+  "runtimeImport": "@/components/rehover/runtime",
+  "dependencies": [
+    "motion"
+  ],
+  "runtimeVersion": "0.1.0"
+}
